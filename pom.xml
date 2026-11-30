@@ -14,5 +14,6 @@
     <modules>
         <module>akka</module>
         <module>kafka</module>
+        <module>spark</module>
     </modules>
 </project>

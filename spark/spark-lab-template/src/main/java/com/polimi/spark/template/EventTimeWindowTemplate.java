@@ -10,7 +10,9 @@ import org.apache.spark.sql.streaming.Trigger;
 import java.util.concurrent.TimeoutException;
 
 import static org.apache.spark.sql.functions.col;
+import static org.apache.spark.sql.functions.count;
 import static org.apache.spark.sql.functions.expr;
+import static org.apache.spark.sql.functions.sum;
 import static org.apache.spark.sql.functions.window;
 
 /**
@@ -20,9 +22,9 @@ import static org.apache.spark.sql.functions.window;
  * <ul>
  *   <li>Distinguishing <b>Event Time</b> (timestamp embedded in each record) from <b>Processing Time</b>.</li>
  *   <li>Windowed grouped aggregation over event time: e.g., 10-second windows sliding every 5 seconds
- *       (parallel to the 10-min window / 5-min slide example on slides 35-36).</li>
- *   <li>Handling late data via <b>retraction</b> (updating old window counts) and bounding intermediate state
- *       using {@code withWatermark("eventTime", "15 seconds")} so state older than the threshold is garbage-collected.</li>
+ *       computing both {@code count("*")} and {@code sum("quantity")}.</li>
+ *   <li>Handling late data via <b>retraction</b> ({@code outputMode("update")} shows only changed rows since last evaluation)
+ *       and bounding intermediate state using {@code withWatermark("eventTime", "15 seconds")} (required for {@code append}).</li>
  * </ul>
  *
  * <p>Self-contained: runs immediately with the built-in {@code rate} source (no external server required).
@@ -51,7 +53,8 @@ public class EventTimeWindowTemplate {
                 .select(
                         col("timestamp").alias("eventTime"),
                         expr("CASE WHEN value % 3 = 0 THEN 'cat' WHEN value % 3 = 1 THEN 'dog' ELSE 'owl' END")
-                                .alias("word")
+                                .alias("word"),
+                        col("value").mod(5).plus(1).alias("quantity")
                 );
 
         // 1. Define a watermark threshold (15 seconds):
@@ -64,7 +67,10 @@ public class EventTimeWindowTemplate {
                         window(col("eventTime"), "10 seconds", "5 seconds"),
                         col("word")
                 )
-                .count();
+                .agg(
+                        count("*").alias("numEvents"),
+                        sum("quantity").alias("totalQuantity")
+                );
 
         StreamingQuery query = windowedCounts.writeStream()
                 .outputMode(outputMode) // "update" shows live retractions; "append" emits each window once finalized past watermark

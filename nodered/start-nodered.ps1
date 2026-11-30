@@ -5,8 +5,11 @@ param(
     [switch]$WithMqtt
 )
 
-if (-not $PSBoundParameters.ContainsKey("Port") -and $Mode -eq "practice") {
-    $Port = 1881
+if (-not $PSBoundParameters.ContainsKey("Port")) {
+    switch ($Mode) {
+        "exam"     { $Port = 1882 }   # porta dedicata all'esame
+        "practice" { $Port = 1881 }
+    }
 }
 
 # Assicura Node.js e npm global nel PATH della sessione corrente

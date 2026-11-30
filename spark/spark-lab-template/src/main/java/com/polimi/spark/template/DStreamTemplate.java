@@ -1,14 +1,20 @@
 package com.polimi.spark.template;
 
 import org.apache.spark.SparkConf;
+import org.apache.spark.api.java.JavaPairRDD;
 import org.apache.spark.api.java.Optional;
+import org.apache.spark.api.java.function.Function3;
 import org.apache.spark.streaming.Durations;
+import org.apache.spark.streaming.State;
+import org.apache.spark.streaming.StateSpec;
 import org.apache.spark.streaming.api.java.JavaDStream;
+import org.apache.spark.streaming.api.java.JavaMapWithStateDStream;
 import org.apache.spark.streaming.api.java.JavaPairDStream;
 import org.apache.spark.streaming.api.java.JavaReceiverInputDStream;
 import org.apache.spark.streaming.api.java.JavaStreamingContext;
 import scala.Tuple2;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
@@ -21,12 +27,14 @@ import java.util.Arrays;
  *   <li>Mode {@code stateless}: word count computed independently on each micro-batch RDD.</li>
  *   <li>Mode {@code stateful}: cumulative word count preserved across batches via {@code updateStateByKey}
  *       (requires checkpointing!).</li>
+ *   <li>Mode {@code mapwithstate}: more efficient stateful cumulative count via {@code mapWithState} + {@link StateSpec}
+ *       (requires checkpointing!).</li>
  *   <li>Mode {@code window}: sliding window word count via {@code reduceByKeyAndWindow}
  *       (window length and sliding interval MUST be multiples of the batch interval).</li>
  * </ul>
  *
  * <p>Usage: start a TCP server first (e.g., {@code wsl nc -lk 9999}), then run with args:
- * {@code [stateless|stateful|window] [host=localhost] [port=9999]}.
+ * {@code [stateless|stateful|mapwithstate|window] [host=localhost] [port=9999]}.
  */
 public class DStreamTemplate {
 
@@ -55,7 +63,7 @@ public class DStreamTemplate {
         switch (mode) {
             case "stateful":
                 // updateStateByKey requires a checkpoint directory for fault-tolerant state recovery
-                ssc.checkpoint("spark/spark-lab-template/checkpoint/dstream-stateful");
+                ssc.checkpoint("checkpoint/dstream-stateful");
                 JavaPairDStream<String, Integer> runningCounts = pairs.updateStateByKey(
                         (newValues, prevState) -> {
                             int sum = prevState.orElse(0);
@@ -66,6 +74,21 @@ public class DStreamTemplate {
                         }
                 );
                 runningCounts.print();
+                break;
+
+            case "mapwithstate":
+                // More efficient incremental state update than updateStateByKey (also requires checkpointing)
+                ssc.checkpoint("checkpoint/dstream-mapwithstate");
+                JavaPairRDD<String, Integer> initialRdd = ssc.sparkContext().parallelizePairs(new ArrayList<>());
+                Function3<String, Optional<Integer>, State<Integer>, Tuple2<String, Integer>> stateFunc =
+                        (word, count, state) -> {
+                            int sum = count.orElse(0) + (state.exists() ? state.get() : 0);
+                            state.update(sum);
+                            return new Tuple2<>(word, sum);
+                        };
+                JavaMapWithStateDStream<String, Integer, Integer, Tuple2<String, Integer>> mappedState =
+                        pairs.mapWithState(StateSpec.function(stateFunc).initialState(initialRdd));
+                mappedState.print();
                 break;
 
             case "window":

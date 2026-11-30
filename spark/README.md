@@ -33,21 +33,32 @@ spark/
 │   └── Spark_Lecture_Notes.md                     # Appunti completi delle 3 lezioni & cheatsheet d'esame
 ├── lab/
 │   └── README.md                                  # Cartella per i futuri laboratori Spark
-├── spark-lab-template/                            # 6 template Java riutilizzabili + dataset di esempio
+├── spark-lab-template/                            # 8 template Java riutilizzabili + dataset di esempio
 │   ├── pom.xml                                    # Apache Spark 4.3.0 (Scala 2.13): core, sql, streaming
 │   ├── README.md                                  # Tabella decisionale & comandi rapidi
 │   ├── data/                                      # Dataset pronti (words.txt, employees.csv, employees.json)
 │   └── src/main/java/com/polimi/spark/template/
 │       ├── RddBasicsTemplate.java                 # Lezione 1: RDD, lazy transformations, actions, persist, WordCount
-│       ├── SparkSqlDataFrameTemplate.java         # Lezione 2: SparkSession, CSV/JSON, StructType, DataFrame, SQL, explain()
+│       ├── SparkSqlDataFrameTemplate.java         # Lezione 2 + Lab: SparkSession, CSV/JSON, joins, coalesce, Top-N, SQL, explain()
 │       ├── SparkDatasetTemplate.java              # Lezione 2: Typed Dataset<T> & Encoders.bean(...)
-│       ├── DStreamTemplate.java                   # Lezione 3: DStream stateless, updateStateByKey, reduceByKeyAndWindow
+│       ├── IterativeComputationTemplate.java      # Lab 1 / Eval 2022: loop iterativi DataFrame, Transitive Closure & RDD
+│       ├── DStreamTemplate.java                   # Lezione 3: DStream stateless, updateStateByKey, mapWithState, reduceByKeyAndWindow
 │       ├── StructuredStreamingTemplate.java       # Lezione 3: Unbounded Table, socket/rate, Output Modes
-│       └── EventTimeWindowTemplate.java           # Lezione 3: Event time, sliding windows, retraction & withWatermark
+│       ├── StreamStaticJoinTemplate.java          # Lab 1 / Eval 2025: Batch cache + Stream-Static join + multi-query awaitAnyTermination
+│       └── EventTimeWindowTemplate.java           # Lezione 3: Event time, sliding windows, count/sum, retraction & withWatermark
 ├── spark-tutorial/                                # Esempi ufficiali del corso (margara/NSDS_spark_tutorial)
 │   ├── pom.xml                                    # Spark 4.3.0 (core, sql, mllib)
 │   ├── files/                                     # Dataset degli esercizi (wordcount, bank, iterative, enrichment, ml)
 │   └── src/main/java/it/polimi/spark/             # batch/, streaming/, ml/, common/
+├── lab/                                           # Laboratori ed esami passati
+│   ├── README.md
+│   ├── lab1/                                      # Lab 1 (Bank, FriendsComputation, EventEnrichment, Cities / Eval 2022)
+│   └── lab2/                                      # Lab 2 / Eval 2025 (ProductAnalyticsXX + slides)
+├── spark-practice/                                # Workspace dedicato per esercitarsi sui progetti degli scorsi anni
+│   ├── pom.xml
+│   ├── README.md
+│   ├── data/                                      # Dataset pronti (eval2022, eval2025)
+│   └── src/main/java/com/polimi/nsds/spark/practice/
 └── spark-exam/                                    # Modulo pulito pronto per l'Evaluation Lab Spark
     ├── pom.xml
     ├── README.md
@@ -112,12 +123,22 @@ Lo script [`run-spark.ps1`](./run-spark.ps1) seleziona automaticamente **JDK 17/
 .\spark\run-spark.ps1 -MainClass com.polimi.spark.template.DStreamTemplate -AppArgs @("stateless", "localhost", "9999")
 .\spark\run-spark.ps1 -MainClass com.polimi.spark.template.StructuredStreamingTemplate -AppArgs @("socket", "complete", "localhost", "9999")
 
-# 7. Esempi ufficiali del tutorial (spark-tutorial)
-.\spark\run-spark.ps1 -Module tutorial -MainClass it.polimi.spark.batch.wordcount.WordCount
-.\spark\run-spark.ps1 -Module tutorial -MainClass it.polimi.spark.batch.bank.Bank
-.\spark\run-spark.ps1 -Module tutorial -MainClass it.polimi.spark.batch.iterative.InvestmentSimulator
+# 7. Computazioni iterative & Stream-Static Join (Lab & Esame)
+.\spark\run-spark.ps1 -MainClass com.polimi.spark.template.IterativeComputationTemplate
+.\spark\run-spark.ps1 -MainClass com.polimi.spark.template.StreamStaticJoinTemplate
 
-# 8. Modulo d'esame (spark-exam)
+# 8. Esempi ufficiali del tutorial e dei laboratori
+.\spark\run-spark.ps1 -Module tutorial -MainClass it.polimi.spark.batch.wordcount.WordCount
+.\spark\run-spark.ps1 -Module lab1 -MainClass it.polimi.nsds.spark.lab.friends.FriendsComputation
+.\spark\run-spark.ps1 -Module lab2 -MainClass it.polimi.nsds.eval.ProductAnalyticsXX
+
+# 9. Workspace di pratica (cartelle divise per anno: 2022, 2023, 2024, 2025)
+.\spark\run-spark.ps1 -Module 2022 -MainClass it.polimi.nsds.spark.lab.cities.Cities
+.\spark\run-spark.ps1 -Module 2023 -MainClass it.polimi.nsds.spark.SparkGroupXX
+.\spark\run-spark.ps1 -Module 2024 -MainClass it.polimi.nsds.eval.WebAccessAnalysisGroupXX
+.\spark\run-spark.ps1 -Module 2025 -MainClass it.polimi.nsds.eval.ProductAnalyticsXX
+
+# 10. Modulo d'esame (spark-exam)
 .\spark\run-spark.ps1 -Module exam -MainClass com.polimi.nsds.spark.exam.SparkExamStarter
 ```
 

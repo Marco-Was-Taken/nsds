@@ -10,7 +10,7 @@ Da **IntelliJ IDEA** (Run Configuration **`Node-RED Practice (Exercises)`**) opp
 .\start-nodered.ps1 -Mode practice
 ```
 
-- Editor web Node-RED: **http://localhost:1881** *(porta dedicata, può girare in parallelo a `Node-RED Exam` su `1880`)*
+- Editor web Node-RED: **http://localhost:1881** *(porta dedicata, può girare in parallelo a `Node-RED Exam` su `1882`)*
 - Broker MQTT Mosquitto (WSL2): **`localhost:1883`** (avviato automaticamente dallo script; preconfigurato anche `mqtt.neslab.it:3200`)
 - File dei flow salvato in: [`flows.json`](./flows.json)
 - Configurazione Node-RED (con `contextStorage` `memory` + `file` su disco): [`settings.js`](./settings.js)

@@ -4,13 +4,14 @@ import it.polimi.spark.common.Consts;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 import org.apache.spark.sql.SparkSession;
+import org.apache.spark.sql.streaming.StreamingQuery;
+import org.apache.spark.sql.streaming.StreamingQueryException;
 import org.apache.spark.sql.types.DataTypes;
 import org.apache.spark.sql.types.StructField;
 import org.apache.spark.sql.types.StructType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeoutException;
 
 /**
  * This code snippet exemplifies a typical scenario in event processing: merging
@@ -61,8 +62,22 @@ public class EventEnrichment {
                 .csv(filePath + "files/enrichment/product_classification.csv");
 
         // Query: count the number of products of each class in the stream
+        final Dataset<Row> classCounts = inStreamDF
+                .join(productsClassification, "product")
+                .groupBy("classification")
+                .count();
 
-        // TODO
+        final StreamingQuery query = classCounts
+                .writeStream()
+                .outputMode("update")
+                .format("console")
+                .start();
+
+        try {
+            query.awaitTermination();
+        } catch (final StreamingQueryException e) {
+            e.printStackTrace();
+        }
 
         spark.close();
     }

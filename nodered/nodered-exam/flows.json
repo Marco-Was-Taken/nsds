@@ -1,10 +1,17 @@
 [
     {
-        "id": "tab-exam-main",
+        "id": "a6cb193398d49929",
         "type": "tab",
-        "label": "Exam Workspace",
+        "label": "Configuration",
         "disabled": false,
-        "info": "Clean starter workspace for NSDS Node-RED labs and exam. Includes preconfigured local Mosquitto MQTT broker (localhost:1883)."
+        "info": "Starter inputs only. Build and connect all processing nodes as required by the assignment. No automatic triggers. Initialize manually before testing."
+    },
+    {
+        "id": "1d1684a7eede910b",
+        "type": "tab",
+        "label": "Implementation",
+        "disabled": false,
+        "info": "Starter inputs only. Build and connect all processing nodes as required by the assignment. No automatic triggers. Initialize manually before testing."
     },
     {
         "id": "mqtt-broker-exam-local",
@@ -17,7 +24,6 @@
         "usetls": false,
         "protocolVersion": "4",
         "keepalive": "60",
-        "cleanSession": true,
         "autoUnsubscribe": true,
         "birthTopic": "",
         "birthQos": "0",
@@ -68,61 +74,631 @@
         "sessionExpiry": ""
     },
     {
-        "id": "comment-exam-info",
-        "type": "comment",
-        "z": "tab-exam-main",
-        "name": "NSDS Exam Starter Workspace (Import templates with Ctrl+I from nodered-lab-template/flows/)",
-        "info": "Broker MQTT locale gia configurato su localhost:1883.\nPer importare un template: Menu -> Import (Ctrl+I) -> Select a file to import.",
-        "x": 350,
-        "y": 60,
-        "wires": []
+        "id": "dd83f6d309de51eb",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
     },
     {
-        "id": "inj-exam-hello",
+        "id": "9f84cdc9a820cb7a",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "194.28.122.121",
+        "port": "3200",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "bbb2679e3377a57c",
         "type": "inject",
-        "z": "tab-exam-main",
-        "name": "Test Inject",
-        "props": [{ "p": "payload" }],
+        "z": "a6cb193398d49929",
+        "name": "SET LIMIT 1000",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
         "repeat": "",
         "crontab": "",
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
-        "payload": "Node-RED Exam Ready!",
-        "payloadType": "str",
-        "x": 140,
-        "y": 140,
-        "wires": [["fn-exam-pass"]]
+        "payload": "1000",
+        "payloadType": "num",
+        "x": 180,
+        "y": 170,
+        "wires": [
+            [
+                "c881af9e7d25f677"
+            ]
+        ]
     },
     {
-        "id": "fn-exam-pass",
+        "id": "2c253d66bcf8b088",
+        "type": "inject",
+        "z": "a6cb193398d49929",
+        "name": "SET LIMIT 1200",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1200",
+        "payloadType": "num",
+        "x": 180,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9779edd34f1efb73",
+        "type": "comment",
+        "z": "a6cb193398d49929",
+        "name": "Build the configuration branch here. Keep the Configuration and Monitoring tabs separate. Do not hardcode a limit in the monitoring processing nodes.",
+        "info": "",
+        "x": 630,
+        "y": 70,
+        "wires": []
+    },
+    {
+        "id": "c881af9e7d25f677",
         "type": "function",
-        "z": "tab-exam-main",
-        "name": "Process",
-        "func": "return msg;",
-        "outputs": 1,
+        "z": "a6cb193398d49929",
+        "name": "ThresholdSetter",
+        "func": "global.set(\"threshold\", msg.payload)\n\nreturn msg;",
+        "outputs": 0,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 340,
-        "y": 140,
-        "wires": [["dbg-exam-out"]]
+        "x": 540,
+        "y": 400,
+        "wires": []
     },
     {
-        "id": "dbg-exam-out",
+        "id": "3ff25c76faad6f50",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "RESET ALL",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e8f1e5b43eaab419",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "RESET A",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "b7edbc54f6052252",
+                "d38cada655f304f3"
+            ]
+        ]
+    },
+    {
+        "id": "c9c3d3727dd74c33",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "RESET B",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "B",
+        "x": 140,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "eb5bbd850e00d8a0",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE A 900",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "payload": "900",
+        "payloadType": "num",
+        "x": 160,
+        "y": 390,
+        "wires": [
+            [
+                "b7edbc54f6052252"
+            ]
+        ]
+    },
+    {
+        "id": "085dd256265e098d",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE A 1000",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "payload": "1000",
+        "payloadType": "num",
+        "x": 160,
+        "y": 450,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b7f326664a14b775",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE A 1100",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "payload": "1100",
+        "payloadType": "num",
+        "x": 160,
+        "y": 510,
+        "wires": [
+            [
+                "b7edbc54f6052252"
+            ]
+        ]
+    },
+    {
+        "id": "19373f435ce1030e",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE A 1200",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "payload": "1200",
+        "payloadType": "num",
+        "x": 160,
+        "y": 570,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6f8c7671105925f3",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE A 1300",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "payload": "1300",
+        "payloadType": "num",
+        "x": 160,
+        "y": 630,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8ec9f75689b3b981",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE B 900",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "B",
+        "payload": "900",
+        "payloadType": "num",
+        "x": 160,
+        "y": 690,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "94e54685d448ee29",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE B 1000",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "B",
+        "payload": "1000",
+        "payloadType": "num",
+        "x": 160,
+        "y": 750,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7280d1d105e1d204",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE B 1100",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "B",
+        "payload": "1100",
+        "payloadType": "num",
+        "x": 160,
+        "y": 810,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fd48916f4febc312",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE B 1200",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "B",
+        "payload": "1200",
+        "payloadType": "num",
+        "x": 160,
+        "y": 870,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b2f1b41dc2cc6c3c",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "SAMPLE B 1300",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "B",
+        "payload": "1300",
+        "payloadType": "num",
+        "x": 160,
+        "y": 930,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d4b64972e04a8b4f",
+        "type": "inject",
+        "z": "1d1684a7eede910b",
+        "name": "REPORT",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 180,
+        "y": 1020,
+        "wires": [
+            [
+                "b7edbc54f6052252",
+                "2b8e1a7dd301b374"
+            ]
+        ]
+    },
+    {
+        "id": "5050604f0f361731",
+        "type": "comment",
+        "z": "1d1684a7eede910b",
+        "name": "Starter inputs only - connect your solution. Initialize by clicking SET LIMIT 1000 on Configuration, then RESET ALL here.",
+        "info": "",
+        "x": 510,
+        "y": 30,
+        "wires": []
+    },
+    {
+        "id": "b7edbc54f6052252",
+        "type": "function",
+        "z": "1d1684a7eede910b",
+        "name": "MessageFilter",
+        "func": "let topic = msg.topic\n\nif (global.get(\"threshold\") == null || global.get(\"threshold\") == undefined){\n    return null\n}\n\n// Report Message\nif(topic == undefined && msg.payload == undefined){\n    let reportMessage = {\n        roomA: context.get(\"latestValueA\"),\n        roomB: context.get(\"latestValueB\"),\n        limit: context.get(\"totalAllerts\"),\n        alerts: context.get(\"totalAllerts\")\n    }\n\n    msg.payload = reportMessage\n\n    return msg\n}\n\n// Reset A\nif(topic == \"A\" && msg.payload == undefined){\n    context.set(\"counterAllertA\", 0)\n    context.set(\"latestValueA\", null) \n    return null\n}\n\n// Reset B\nif(topic == \"B\" && msg.payload == undefined){\n    context.set(\"counterAllertB\", 0)\n    context.set(\"latestValueB\", null) \n    return null\n}\n\n\n// Measure room A\nif(topic == \"A\" && msg.payload != undefined){\n    let measure = msg.payload\n    let threshold = global.get(\"threshold\")\n\n    context.set(\"latestValueA\", measure)\n\n    let counterAllert = context.get(\"counterAllertA\")\n   \n    if(threshold == undefined || threshold == null){\n        return null\n    }\n\n    if(measure <= threshold){\n        let counterAllertA = context.get(\"counterAllertA\")\n        if(counterAllertA >= 2){\n            context.set(\"counterAllertA\", 0)\n        }\n        return null\n    }\n    else{\n       if(counterAllert == 0) {\n            context.set(\"counterAllertA\", 1)\n            return null\n       }\n       if(counterAllert == 1){\n            let allert = {\n                room: \"A\",\n                reading: msg.payload,\n                limit: threshold\n            }\n\n            let allertMsg = {\n                __msgid : msg._msgid,\n                topic: msg.topic,\n                payload: allert\n            }\n\n            context.set(\"counterAllertA\", counterAllert+1)\n\n            let currentAllerts = context.get(\"totalAllerts\")\n\n            flow.set(\"totalAllerts\", currentAllerts+1)\n            \n            return allertMsg\n       }\n       else if(counterAllert >= 2){\n            context.set(\"counterAllertA\", counterAllert+1)\n            return null         \n       }\n    }\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "context.set(\"counterAllertA\", 0)\ncontext.set(\"counterAllertB\", 0)\n\ncontext.set(\"totalAllerts\", 0)\n\ncontext.set(\"latestValueA\", null)\ncontext.set(\"latestValueB\",null)\n",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 560,
+        "wires": [
+            [
+                "f472faa362175503",
+                "945a9162840fa590"
+            ]
+        ]
+    },
+    {
+        "id": "f472faa362175503",
         "type": "debug",
-        "z": "tab-exam-main",
-        "name": "Output",
+        "z": "1d1684a7eede910b",
+        "name": "FilterDebug",
         "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
         "complete": "payload",
         "targetType": "msg",
-        "x": 540,
-        "y": 140,
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1030,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "945a9162840fa590",
+        "type": "json",
+        "z": "1d1684a7eede910b",
+        "name": "JsonConverter",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 1080,
+        "y": 540,
+        "wires": [
+            [
+                "de3d70e2d485991c",
+                "32722ff3d99c0dbd"
+            ]
+        ]
+    },
+    {
+        "id": "de3d70e2d485991c",
+        "type": "mqtt out",
+        "z": "1d1684a7eede910b",
+        "name": "MQTT Server",
+        "topic": "neslabpolimi/teaching/nsds26/28",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9f84cdc9a820cb7a",
+        "x": 1460,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "32722ff3d99c0dbd",
+        "type": "debug",
+        "z": "1d1684a7eede910b",
+        "name": "JsonConverterDebug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1360,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "2b8e1a7dd301b374",
+        "type": "debug",
+        "z": "1d1684a7eede910b",
+        "name": "ReportDebug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 470,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "d38cada655f304f3",
+        "type": "debug",
+        "z": "1d1684a7eede910b",
+        "name": "ResetADebug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 160,
         "wires": []
     }
 ]

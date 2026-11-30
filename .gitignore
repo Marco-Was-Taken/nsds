@@ -31,3 +31,10 @@ nodered/**/counter.txt
 nodered/**/log.txt
 counter.txt
 log.txt
+
+# Apache Spark runtime files
+spark/**/checkpoint/
+spark/**/spark-warehouse/
+spark-warehouse/
+metastore_db/
+derby.log

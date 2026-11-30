@@ -24,6 +24,14 @@
         "env": []
     },
     {
+        "id": "98366721d07d67b2",
+        "type": "tab",
+        "label": "Exam2025",
+        "disabled": true,
+        "info": "Telegram Weather Bot (QUERY, TRACK, REPORT) using OpenWeatherMap and RedBot.",
+        "env": []
+    },
+    {
         "id": "f5c0042935c02fc3",
         "type": "chatbot-telegram-node",
         "botname": "MarcoBot",
@@ -37,6 +45,68 @@
         "enableMissionControl": false,
         "inspectMessages": true,
         "chatbotId": ""
+    },
+    {
+        "id": "85c19d80061db4a1",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "neslabpolimi/smartcity/milan",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "890e7f46168d82ba",
+        "type": "mqtt-broker",
+        "name": "SensorMQTT",
+        "broker": "mqtt.neslab.it",
+        "port": "3200",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
     },
     {
         "id": "b3dfed99dd20f4df",
@@ -675,12 +745,246 @@
         "wires": []
     },
     {
-        "id": "98366721d07d67b2",
-        "type": "tab",
-        "label": "Exam2025",
-        "disabled": false,
-        "info": "Telegram Weather Bot (QUERY, TRACK, REPORT) using OpenWeatherMap and RedBot.",
-        "env": []
+        "id": "2f3fe29925d61b23",
+        "type": "mqtt in",
+        "z": "41c095663f8e5041",
+        "name": "SensorMQTT",
+        "topic": "neslabpolimi/smartcity/milan",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "890e7f46168d82ba",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 300,
+        "wires": [
+            [
+                "551c9e032e81228d"
+            ]
+        ]
+    },
+    {
+        "id": "551c9e032e81228d",
+        "type": "function",
+        "z": "41c095663f8e5041",
+        "name": "SensorTopicAdder",
+        "func": "msg.topic = \"SensorMQTT\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 300,
+        "wires": [
+            [
+                "568e33e48999f9a2"
+            ]
+        ]
+    },
+    {
+        "id": "cfbc90d141e7cbba",
+        "type": "inject",
+        "z": "41c095663f8e5041",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 480,
+        "wires": [
+            [
+                "f7a8800baede9cbf"
+            ]
+        ]
+    },
+    {
+        "id": "f7a8800baede9cbf",
+        "type": "openweathermap",
+        "z": "41c095663f8e5041",
+        "name": "Milan OW",
+        "wtype": "current",
+        "lon": "",
+        "lat": "",
+        "city": "Milan",
+        "country": "Italy",
+        "language": "en",
+        "x": 340,
+        "y": 480,
+        "wires": [
+            [
+                "45ec1ca82edeb6fd",
+                "26ba3541b2e0a3da"
+            ]
+        ]
+    },
+    {
+        "id": "45ec1ca82edeb6fd",
+        "type": "debug",
+        "z": "41c095663f8e5041",
+        "name": "WeatherTopicDebug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "26ba3541b2e0a3da",
+        "type": "function",
+        "z": "41c095663f8e5041",
+        "name": "TopicWeatherAdder",
+        "func": "msg.topic = \"MilanOW\"\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 480,
+        "wires": [
+            [
+                "568e33e48999f9a2"
+            ]
+        ]
+    },
+    {
+        "id": "568e33e48999f9a2",
+        "type": "function",
+        "z": "41c095663f8e5041",
+        "name": "AverageBlockFilter",
+        "func": "if (msg.topic === \"kValue\") {\n    if (typeof msg.payload === \"boolean\" || msg.payload === null || msg.payload === undefined || (typeof msg.payload === \"string\" && msg.payload.trim() === \"\")) {\n        return null;\n    }\n    const parsedK = Number(msg.payload);\n    if (!Number.isFinite(parsedK) || parsedK < 0) {\n        return null;\n    }\n    context.set(\"kValue\", parsedK);\n    return null;\n}\n\nif (msg.topic === \"SensorMQTT\") {\n    let payload = msg.payload;\n    if (typeof payload === \"string\") {\n        try {\n            payload = JSON.parse(payload);\n        } catch (e) {\n            return null;\n        }\n    }\n\n    const rawTemp = payload?.fields?.temperature;\n    if (rawTemp === undefined || rawTemp === null || typeof rawTemp === \"boolean\" || (typeof rawTemp === \"string\" && rawTemp.trim() === \"\")) {\n        return null;\n    }\n\n    const temperature = Number(rawTemp);\n    if (!Number.isFinite(temperature)) {\n        return null;\n    }\n\n    const slidingWindow = context.get(\"slidingWindow\") || [];\n    slidingWindow.push(temperature);\n    if (slidingWindow.length > 10) {\n        slidingWindow.shift();\n    }\n    context.set(\"slidingWindow\", slidingWindow);\n    return null;\n}\n\nif (msg.topic === \"MilanOW\") {\n    const slidingWindow = context.get(\"slidingWindow\") || [];\n    const kValue = context.get(\"kValue\");\n    const rawOW = msg.payload?.tempc;\n    if (rawOW === undefined || rawOW === null || typeof rawOW === \"boolean\") {\n        return null;\n    }\n    const temperatureOW = Number(rawOW);\n\n    if (slidingWindow.length === 0 || kValue === null || kValue === undefined || !Number.isFinite(temperatureOW)) {\n        return null;\n    }\n\n    const sum = slidingWindow.reduce((acc, val) => acc + val, 0);\n    const averageTempMQTT = sum / slidingWindow.length;\n\n    if (Math.abs(temperatureOW - averageTempMQTT) > kValue) {\n        msg.payload = \"Temperature data is not coherent!\";\n        return msg;\n    }\n    return null;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "context.set(\"slidingWindow\", []);\ncontext.set(\"kValue\", null);\n",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 340,
+        "wires": [
+            [
+                "5420c71dbce9cc0f",
+                "ad4f9879a0103541"
+            ]
+        ]
+    },
+    {
+        "id": "5420c71dbce9cc0f",
+        "type": "mqtt out",
+        "z": "41c095663f8e5041",
+        "name": "AllertSignalMQTT",
+        "topic": "neslabpolimi/nsds/eval24/alarm",
+        "qos": "2",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "890e7f46168d82ba",
+        "x": 1370,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "07d70fca1aaca603",
+        "type": "mqtt in",
+        "z": "41c095663f8e5041",
+        "name": "KValueMQTT",
+        "topic": "neslabpolimi/nsds/eval24/k",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "890e7f46168d82ba",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 400,
+        "wires": [
+            [
+                "b1ebcc87ece387ab",
+                "c4a40706908da5c2"
+            ]
+        ]
+    },
+    {
+        "id": "b1ebcc87ece387ab",
+        "type": "function",
+        "z": "41c095663f8e5041",
+        "name": "KValueTopicAdder",
+        "func": "msg.topic = \"kValue\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 380,
+        "wires": [
+            [
+                "568e33e48999f9a2"
+            ]
+        ]
+    },
+    {
+        "id": "c4a40706908da5c2",
+        "type": "debug",
+        "z": "41c095663f8e5041",
+        "name": "KValueDebug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ad4f9879a0103541",
+        "type": "debug",
+        "z": "41c095663f8e5041",
+        "name": "AllertDebug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1170,
+        "y": 200,
+        "wires": []
     },
     {
         "id": "a3e1d62894a632fa",

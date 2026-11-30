@@ -4,7 +4,7 @@
   "description": "Node-RED workspace, templates, scripts and exam environment for NSDS (Politecnico di Milano)",
   "private": true,
   "scripts": {
-    "start:exam": "node-red -p 1880 -u ./nodered-exam ./nodered-exam/flows.json",
+    "start:exam": "node-red -p 1882 -u ./nodered-exam ./nodered-exam/flows.json",
     "start:practice": "node-red -p 1881 -u ./nodered-practice ./nodered-practice/flows.json",
     "start:lab1": "node-red -u ./lab/lab-userdir ./lab/lab1/flows.json",
     "start:lab2": "node-red -u ./lab/lab-userdir ./lab/lab2/flows.json",

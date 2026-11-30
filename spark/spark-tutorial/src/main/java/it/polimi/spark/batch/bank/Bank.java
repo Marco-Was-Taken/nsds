@@ -1,7 +1,5 @@
 package it.polimi.spark.batch.bank;
 
-import static org.apache.spark.sql.functions.max;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,6 +10,8 @@ import org.apache.spark.sql.SparkSession;
 import org.apache.spark.sql.types.DataTypes;
 import org.apache.spark.sql.types.StructField;
 import org.apache.spark.sql.types.StructType;
+
+import static org.apache.spark.sql.functions.*;
 
 /**
  * Bank example
@@ -62,7 +62,9 @@ public class Bank {
         // Q1. Total amount of withdrawals for each person
 
         // TODO
-        withdrawals.groupBy("person").sum("amount").show();
+        withdrawals
+                .groupBy("person")
+                .sum("amount").show();
 
         // Q2. Person with the maximum total amount of withdrawals
 
@@ -70,12 +72,22 @@ public class Bank {
         withdrawals
                 .groupBy("person")
                 .sum("amount")
-                .max()
+                .withColumnRenamed("sum(amount)", "total_amount")
+                .agg(
+                        max_by(col("person"), col("total_amount")).alias("person"),
+                        max("total_amount").alias("max_amount")
+                )
                 .show();
 
         // Q3 Accounts with negative balance
 
         // TODO
+        withdrawals
+            .groupBy("account")
+            .sum("amount").alias("total_amount")
+            .filter(col("total_amount").lt(0))
+            .show();
+
 
         spark.close();
 

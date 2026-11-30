@@ -11,9 +11,19 @@
 
     <name>spark</name>
 
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
     <modules>
         <module>spark-lab-template</module>
         <module>spark-tutorial</module>
+        <module>spark-practice</module>
         <module>spark-exam</module>
+        <module>lab/lab1</module>
+        <module>lab/lab2</module>
     </modules>
 </project>

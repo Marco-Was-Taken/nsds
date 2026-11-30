@@ -9,8 +9,8 @@ module.exports = {
     flowFile: "flows.json",
     flowFilePretty: true,
 
-    // Web editor port (http://localhost:1880)
-    uiPort: process.env.PORT || 1880,
+    // Dedicated web editor port (http://localhost:1882) to avoid conflicts with Lab/Templates (1880) and Practice (1881)
+    uiPort: process.env.PORT || 1882,
 
     // Context storage backends (Lecture 1.3 - Data Sharing):
     //   - default (in-memory): fast, re-initialized on restart (and cleared on full deploy)

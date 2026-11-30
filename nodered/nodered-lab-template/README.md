@@ -38,7 +38,7 @@ Puoi anche avviare una singola lezione:
 ```
 
 ### Opzione B — Importare un singolo template nel tuo flow d'esame (`nodered-exam`)
-1. Apri Node-RED su `http://localhost:1880`.
+1. Apri Node-RED Exam su `http://localhost:1882`.
 2. Premi **`Ctrl + I`** (oppure Menu `≡` $\to$ **Import**).
 3. Clicca **select a file to import** e scegli uno dei file in `nodered-lab-template/flows/`.
 

@@ -19,19 +19,19 @@ Appunti completi e prontuario operativo basati sulle lezioni, sul **Lab 1** e su
 | Instradare messaggi su rami diversi senza codice JS | `switch` (es. `payload > 15` vs `otherwise`) + `change` | [`01_basics_and_async.json`](../nodered-lab-template/flows/01_basics_and_async.json) |
 | Trasformare, filtrare o elaborare `msg.payload` in JS | `function` (`On Start`, `On Message`, `On Stop`) | [`02_function_nodes_patterns.json`](../nodered-lab-template/flows/02_function_nodes_patterns.json) |
 | Inviare messaggi su **più uscite distinte** da un `function` | Impostare `Outputs = N` e fare `return [msg, null, null]` | [`02_function_nodes_patterns.json`](../nodered-lab-template/flows/02_function_nodes_patterns.json) |
-| Emettere **una sequenza di $K$ messaggi** su un'uscita | `return [msgList];` (array di array!) oppure `node.send([msgList]);` | [`02_function_nodes_patterns.json`](../nodered-lab-template/flows/02_function_nodes_patterns.json) |
+| Emettere **una sequenza di *K* messaggi** su un'uscita | `return [msgList];` (array di array!) oppure `node.send([msgList]);` | [`02_function_nodes_patterns.json`](../nodered-lab-template/flows/02_function_nodes_patterns.json) |
 | Condividere stato tra invocazioni **dello stesso nodo** | `context.get("k")` / `context.set("k", v)` | [`03_data_sharing_files_and_context.json`](../nodered-lab-template/flows/03_data_sharing_files_and_context.json) |
 | Condividere stato tra catene dello **stesso tab/flow** | `flow.get("k")` / `flow.set("k", v)` | [`03_data_sharing_files_and_context.json`](../nodered-lab-template/flows/03_data_sharing_files_and_context.json) |
 | Condividere stato tra **tab diversi** della stessa istanza | `global.get("k")` / `global.set("k", v)` | [Sezione 7.3](#73-flow-vs-global-tra-catene-dello-stesso-tab-e-tab-separati) |
 | Mantenere lo stato tra **deploy e riavvii** | Nodi `file` / `file in` **oppure** `contextStorage` su `localfilesystem` (`context.get("k", "file")`) | [`03_data_sharing_files_and_context.json`](../nodered-lab-template/flows/03_data_sharing_files_and_context.json) |
 | Chiamare un'**API REST / HTTP GET** e ottenere un oggetto JS | `http request` (`Method = GET`, `Return = a parsed JSON object`) | [Sezione 7.1](#71-nodo-http-request-http-get--rest-api) |
-| Leggere meteo corrente da **OpenWeatherMap** (fisso o dinamico) | `openweathermap` (`city`/`country` fissi, oppure vuoti + **`msg.location = { city, country }`**) $\to$ `msg.payload.tempc` | [Sezione 7.2](#72-nodo-openweathermap-node-red-node-openweathermap) |
-| Salvare/leggere **log JSON** su file (singolo vs storico NDJSON) | `overwrite` $\to$ `file in` (`utf8`) $\to$ `json`; `append` $\to$ `file in` (**`one msg per line`**) $\to$ `json` | [Sezione 7.4](#74-log-json-su-file-overwrite-vs-append-ndjson) |
-| Inviare/ricevere oggetti JS via **UDP** (`127.0.0.1:port`) | `json` (`Object -> JSON string`) $\to$ `udp out` / `udp in` $\to$ `json` (`JSON string -> Object`) | [`04_udp_json_networking.json`](../nodered-lab-template/flows/04_udp_json_networking.json) |
+| Leggere meteo corrente da **OpenWeatherMap** (fisso o dinamico) | `openweathermap` (`city`/`country` fissi, oppure vuoti + **`msg.location = { city, country }`**) → `msg.payload.tempc` | [Sezione 7.2](#72-nodo-openweathermap-node-red-node-openweathermap) |
+| Salvare/leggere **log JSON** su file (singolo vs storico NDJSON) | `overwrite` → `file in` (`utf8`) → `json`; `append` → `file in` (**`one msg per line`**) → `json` | [Sezione 7.4](#74-log-json-su-file-overwrite-vs-append-ndjson) |
+| Inviare/ricevere oggetti JS via **UDP** (`127.0.0.1:port`) | `json` (`Object -> JSON string`) → `udp out` / `udp in` → `json` (`JSON string -> Object`) | [`04_udp_json_networking.json`](../nodered-lab-template/flows/04_udp_json_networking.json) |
 | Pub/Sub disaccoppiato su topic gerarchici (**MQTT**) | `mqtt out` / `mqtt in` verso `localhost:1883` o `mqtt.neslab.it:3200` (`QoS 0/1/2`, auto-JSON) | [`05_mqtt_pubsub_and_qos.json`](../nodered-lab-template/flows/05_mqtt_pubsub_and_qos.json) |
-| Costruire un **Bot Telegram** con risposte dinamiche | `chatbot-telegram-receive` $\to$ `chatbot-rules` / `function` $\to$ `chatbot-message` (`Text`) $\to$ `chatbot-telegram-send` | [Sezione 9 (Chatbot & Telegram)](#9-nodi-e-pattern-dal-lab-2--chatbot--telegram-node-red-contrib-chatbot) |
-| Inserire dati di flusso (es. meteo) nella risposta del bot | Collegare `openweathermap` $\to$ `Text` (`chatbot-message`) con `{{payload.tempc}}` / `{{payload.message}}` | [Sezione 9.3](#93-nodo-text-chatbot-message--sintassi-handlebars) |
-| Gestire **stato multi-utente** + **fan-out di $K$ query** da un `msg` | Mappa `context.get("userPrefs")` indicizzata per `String(from.id)` + `RED.util.cloneMessage(msg)` in ciclo + `return [msgList, null]` | [Sezione 14 (Weather Tracker Bot)](#14-case-study-desame-2--telegram-weather-tracker-bot-query--track--report) |
+| Costruire un **Bot Telegram** con risposte dinamiche | `chatbot-telegram-receive` → `chatbot-rules` / `function` → `chatbot-message` (`Text`) → `chatbot-telegram-send` | [Sezione 9 (Chatbot & Telegram)](#9-nodi-e-pattern-dal-lab-2--chatbot--telegram-node-red-contrib-chatbot) |
+| Inserire dati di flusso (es. meteo) nella risposta del bot | Collegare `openweathermap` → `Text` (`chatbot-message`) con `{{payload.tempc}}` / `{{payload.message}}` | [Sezione 9.3](#93-nodo-text-chatbot-message--sintassi-handlebars) |
+| Gestire **stato multi-utente** + **fan-out di *K* query** da un `msg` | Mappa `context.get("userPrefs")` indicizzata per `String(from.id)` + `RED.util.cloneMessage(msg)` in ciclo + `return [msgList, null]` | [Sezione 14 (Weather Tracker Bot)](#14-case-study-desame-2--telegram-weather-tracker-bot-query--track--report) |
 | Rivedere tutte le soluzioni e i codici del **Lab 1** (Ex 0–6) | Tabella + pattern completi pronti all'uso | [Sezione 8 (Lab 1 Playbook)](#8-guida-completa-agli-esercizi-del-lab-1-soluzioni-codice-e-trappole) |
 | Rivedere tutte le soluzioni e i codici del **Lab 2** (Ex 5-0 – 5-2) | Telegram Bot, meteo dinamico e log persistente utenti | [Sezione 10 (Lab 2 Playbook)](#10-guida-completa-agli-esercizi-del-lab-2-soluzioni-codice-e-trappole) |
 | Case Study d'Esame 1 (**Telegram Weather & Wind Forecast Bot**) | Tokenizzazione sicura, `forecast` multi-giorno, change detection, log ogni minuto | [Sezione 12 (Case Study 1)](#12-case-study-desame--telegram-weather--wind-forecast-bot-evaluation-lab) |
@@ -107,7 +107,7 @@ return slicedMsg;
 ```
 
 #### C) Multi-Output Function Node (`Outputs = N`)
-Configura il numero di uscite (**Setup $\to$ Outputs = 3**) e restituisci un **array di lunghezza esattamente $N$**. Gli elementi `null` **non** generano messaggi sull'uscita corrispondente:
+Configura il numero di uscite (**Setup → Outputs = 3**) e restituisci un **array di lunghezza esattamente *N***. Gli elementi `null` **non** generano messaggi sull'uscita corrispondente:
 ```js
 if (msg.payload === "high") {
     return [msg, null, null]; // esce solo sulla porta 1
@@ -131,8 +131,8 @@ return [msgList]; // array di array -> tutti i 10 messaggi escono in sequenza su
 ```
 *(In alternativa asincrona, puoi chiamare `node.send([msgList]);` e poi `return null;`.)*
 
-**Fan-out clonando un messaggio in ingresso (es. RedBot / Telegram `REPORT` su $K$ città):**
-Quando devi generare $K$ messaggi derivati dallo **stesso `msg` in ingresso** (preservando `msg.originalMessage`, `msg.chat()`, ecc. per rispondere allo stesso utente):
+**Fan-out clonando un messaggio in ingresso (es. RedBot / Telegram `REPORT` su *K* città):**
+Quando devi generare *K* messaggi derivati dallo **stesso `msg` in ingresso** (preservando `msg.originalMessage`, `msg.chat()`, ecc. per rispondere allo stesso utente):
 ```js
 let msgList = [];
 for (const item of items) {
@@ -145,9 +145,9 @@ for (const item of items) {
 return [msgList, null];
 ```
 > ⚠️ **3 errori letali da evitare**:
-> 1. Dichiarare `let cloned = {}` **fuori dal `for`** $\to$ sovrascrivi sempre lo stesso oggetto e `msgList` finisce con $K$ copie identiche dell'ultimo elemento.
-> 2. Usare `Object.assign({}, msg)` invece di `RED.util.cloneMessage(msg)` $\to$ fa una copia *shallow* (tutti i messaggi condividono lo stesso `msg.payload` e `_msgid`).
-> 3. Restituire `[msg, null]` o `[items, null]` (i dati grezzi) invece di `[msgList, null]` $\to$ nel primo caso esce solo l'ultimo elemento, nel secondo perdi `originalMessage`/`chat()` e RedBot non può rispondere.
+> 1. Dichiarare `let cloned = {}` **fuori dal `for`** → sovrascrivi sempre lo stesso oggetto e `msgList` finisce con *K* copie identiche dell'ultimo elemento.
+> 2. Usare `Object.assign({}, msg)` invece di `RED.util.cloneMessage(msg)` → fa una copia *shallow* (tutti i messaggi condividono lo stesso `msg.payload` e `_msgid`).
+> 3. Restituire `[msg, null]` o `[items, null]` (i dati grezzi) invece di `[msgList, null]` → nel primo caso esce solo l'ultimo elemento, nel secondo perdi `originalMessage`/`chat()` e RedBot non può rispondere.
 
 ---
 
@@ -162,6 +162,21 @@ Quando lo stato deve sopravvivere tra più invocazioni o essere condiviso tra no
 - **Lettura (`file in`)**:
   - Restituisce il contenuto come **stringa** (`utf8`) o `Buffer`.
   - Ricorda di convertire con `parseInt(msg.payload, 10)` o `parseFloat(msg.payload)` (o nodo `json` se salvi JSON!).
+- **Pattern "Leggi-Controlla-Appendi" senza duplicati (`file in` + `catch` + `function` + `file`)**:
+  - Se vuoi verificare che un valore (es. uno username) non sia già presente nel file prima di aggiungerlo:
+    1. Salva il valore da controllare in una proprietà custom (es. `msg.userName`), perché `file in` sovrascriverà `msg.payload` col testo del file.
+    2. Collega `file in` (`utf8`) a un nodo `function` (`CheckDuplicate`).
+    3. Aggiungi un nodo **`catch`** (*selected nodes → `file in`*) collegato allo stesso `CheckDuplicate`: al primo avvio, quando il file non esiste ancora, intercetta l'errore e fa proseguire `msg` trattando il contenuto come vuoto (`""`).
+    ```js
+    // CheckDuplicate: evita di scrivere righe duplicate nel log
+    const content = (!msg.error && typeof msg.payload === "string") ? msg.payload : "";
+    const existing = content.split(/\r?\n/).map(l => l.trim().toLowerCase()).filter(Boolean);
+    const name = String(msg.userName || "").trim();
+    if (name && !existing.includes(name.toLowerCase())) {
+        return { topic: msg.topic, payload: name }; // passa al nodo file (append)
+    }
+    return null; // già presente -> scarta
+    ```
 
 ### 4.2 Context Objects (`context`, `flow`, `global`)
 | Oggetto | Visibilità | API |
@@ -203,6 +218,9 @@ Quando lo stato deve sopravvivere tra più invocazioni o essere condiviso tra no
      allPrefs[userId] = userPrefs;       // obbligatorio la prima volta che l'utente è nuovo!
      context.set("userPrefs", allPrefs); // salva la mappa aggiornata nel context
      ```
+4. **`Set` e `Map` NON si serializzano nello store `"file"` (+ trappola di `On Start`)**:
+   - Lo store `localfilesystem` salva in JSON (`JSON.stringify`). In JavaScript `JSON.stringify(new Set(["Luca"]))` produce `"{}"` (perde tutti gli elementi!): al riavvio `context.get("userNames", "file")` restituisce `{}` e chiamare `.add(...)` lancia `TypeError`.
+   - **Fix**: per contesti persistenti usa sempre un **`Array`** (`[]` con `.includes()` / `.push()`) o un oggetto plain (`{}`), e **non** fare `context.set("userNames", [], "file")` in `On Start`, altrimenti azzeri i dati salvati su disco a ogni deploy/riavvio!
 
 ---
 
@@ -211,7 +229,7 @@ Quando lo stato deve sopravvivere tra più invocazioni o essere condiviso tra no
 ### 5.1 Perché serve la Serializzazione
 - In memoria `msg.payload` può essere un oggetto JS complesso, un array, un numero...
 - La rete è un canale di **byte seriali**: se invii un oggetto JS grezzo su un socket UDP senza serializzarlo, otterrai `[object Object]` o un formato inutilizzabile dal ricevente.
-- **Regola**: converti esplicitamente da **JS Object $\to$ JSON String** prima di `udp out`, e da **JSON String $\to$ JS Object** dopo `udp in`.
+- **Regola**: converti esplicitamente da **JS Object → JSON String** prima di `udp out`, e da **JSON String → JS Object** dopo `udp in`.
 
 ### 5.2 Nodi UDP (`udp in` & `udp out`)
 - **UDP**: protocollo leggero, **connectionless**, **best-effort** (nessuna garanzia di consegna né di ordine).
@@ -250,8 +268,8 @@ Quando lo stato deve sopravvivere tra più invocazioni o essere condiviso tra no
 | Livello QoS | Garanzia di Consegna | Protocollo / Handshake | Note |
 | :--- | :--- | :--- | :--- |
 | **QoS 0** | **At-Most-Once** *(0 o 1 volta)* | `PUBLISH` (fire-and-forget) | Nessun ACK; veloce ma può perdere messaggi. |
-| **QoS 1** | **At-Least-Once** *(1 o più volte)* | `PUBLISH` $\to$ `PUBACK` | Ritrasmette finché non arriva `PUBACK`; **possibili duplicati**. |
-| **QoS 2** | **Exactly-Once** *(esattamente 1 volta)* | 4-way handshake: `PUBLISH` $\to$ `PUBREC` $\to$ `PUBREL` $\to$ `PUBCOMP` | Nessuna perdita e nessun duplicato, ma latenza maggiore. *(Nota: sulla slide 12 di `2.2` c'è un refuso che ripete "at most once" per QoS2, ma lo schema a 4 messaggi `PUBREC/PUBREL/PUBCOMP` mostra correttamente **Exactly-Once**).* |
+| **QoS 1** | **At-Least-Once** *(1 o più volte)* | `PUBLISH` → `PUBACK` | Ritrasmette finché non arriva `PUBACK`; **possibili duplicati**. |
+| **QoS 2** | **Exactly-Once** *(esattamente 1 volta)* | 4-way handshake: `PUBLISH` → `PUBREC` → `PUBREL` → `PUBCOMP` | Nessuna perdita e nessun duplicato, ma latenza maggiore. *(Nota: sulla slide 12 di `2.2` c'è un refuso che ripete "at most once" per QoS2, ma lo schema a 4 messaggi `PUBREC/PUBREL/PUBCOMP` mostra correttamente **Exactly-Once**).* |
 
 ### 6.4 Persistent Sessions & Retained Messages
 - **Comportamento normale** (`Clean Session = true` / `cleanSession: true`):
@@ -305,7 +323,7 @@ return msg;
 - **Gestione errori / payload incompleti**: controlla sempre `if (!msg.payload || msg.payload.current == null) return null;` oppure controlla `msg.statusCode === 200` se serve validare la risposta HTTP.
 
 ### 7.2 Nodo `openweathermap` (`node-red-node-openweathermap`)
-- Nodo di terze parti installabile da **Menu `≡` $\to$ Manage palette $\to$ Install** (`node-red-node-openweathermap`).
+- Nodo di terze parti installabile da **Menu `≡` → Manage palette → Install** (`node-red-node-openweathermap`).
 - Configurazione:
   - `API Key`: chiave personale (es. in Lab 1: `2caa90098525566a5c251ebb92abd882`).
   - `Weather`: `Current weather for` (`wtype: "current"`) oppure `5 day forecast for` (`wtype: "forecast"`).
@@ -335,11 +353,11 @@ Quando una traccia chiede *"in a separate flow..."*, fai molta attenzione a dove
 Quando scrivi oggetti JS su file con il nodo `file`, Node-RED serializza automaticamente `msg.payload` in stringa JSON, ma la lettura con `file in` cambia radicalmente a seconda della modalità di scrittura:
 1. **Modalità `Overwrite file` (`true`) — Stato/Ultimo valore**:
    - Il file contiene **un solo** valore o oggetto JSON (es. `logHttp.txt`).
-   - Lettura: `file in` (`Output = a single utf8 string`) $\to$ `json` (`Always convert to JS Object`) $\to$ `debug` / `function`.
+   - Lettura: `file in` (`Output = a single utf8 string`) → `json` (`Always convert to JS Object`) → `debug` / `function`.
 2. **Modalità `Append to file` (`false`) + `Add newline` (`true`) — Storico multi-riga (NDJSON)**:
    - Il file contiene **più** oggetti JSON separati da `\n`.
    - ⚠️ **Trappola**: se leggi con `a single utf8 string` e lo mandi a un nodo `json`, il parser va in errore perché la stringa non è un singolo JSON valido!
-   - Soluzione: imposta `file in` su **`one msg per line`** (che emette un messaggio per ogni riga) $\to$ nodo `json` (oppure `function` che fa `lines.filter(Boolean).map(JSON.parse)`).
+   - Soluzione: imposta `file in` su **`one msg per line`** (che emette un messaggio per ogni riga) → nodo `json` (oppure `function` che fa `lines.filter(Boolean).map(JSON.parse)`).
 
 ### 7.5 MQTT Sensor.Community (`mqtt.neslab.it:3200`) — Doppio Formato Payload
 Nel Lab 1 il broker del corso (`mqtt.neslab.it`, porta `3200`, `No client ID`, `No auth`, topic `neslabpolimi/smartcity/milan`) pubblica un JSON **bridged** leggermente diverso rispetto all'esempio delle slide (`2.2`):
@@ -366,20 +384,20 @@ Nel Lab 1 il broker del corso (`mqtt.neslab.it`, porta `3200`, `No client ID`, `
 
 | Esercizio | Tab in `flows.json` | Nodi Principali | Concetto Chiave / Cosa Verificare |
 | :--- | :--- | :--- | :--- |
-| **Ex 0 — Warm Up** | `Ex 0 - Warm Up` | `inject` $\to$ `openweathermap` $\to$ `switch` $\to$ `change` $\to$ `debug` | Ispezionare `msg.payload` (`tempc`, `humidity`); confronto soglia (`payload.tempc > 15` vs `otherwise`) senza scrivere JS. |
-| **Ex 1 — Trend Temp & Humidity** | *(non presente come tab separato)* | `inject` (`60s`) $\to$ `openweathermap` $\to$ `function` (`Outputs = 2`) $\to$ 2× `debug` | Salvare `prevTemp` e `prevHum` in `context`; restituire `[tempMsg, humMsg]` con `"high"`, `"low"` o `"equal"`; gestire il 1° campione (`undefined`). |
-| **Ex 2 — Mean & Alert via File** | `Lab1.1`, `Lab1.2`, `Lab1.3` | Flow 1: `inject` (`60s`) $\to$ `openweathermap` $\to$ `function` $\to$ `file`<br>Flow 2: `inject` (`120s`) $\to$ `file in` $\to$ `debug`<br>Flow 3: `inject` $\to$ `file in` $\to$ `function` $\to$ `debug` | **File-based state sharing**: in `flows.json` il valore precedente usa `context`, ma la variante pura usa il file per salvare `{ prevTemp, mean }`. **Bug in `Lab1.3`**: l'`inject` non ha `repeat` (gira solo al boot) e `AllertFilter` non fa `parseFloat()`. |
+| **Ex 0 — Warm Up** | `Ex 0 - Warm Up` | `inject` → `openweathermap` → `switch` → `change` → `debug` | Ispezionare `msg.payload` (`tempc`, `humidity`); confronto soglia (`payload.tempc > 15` vs `otherwise`) senza scrivere JS. |
+| **Ex 1 — Trend Temp & Humidity** | *(non presente come tab separato)* | `inject` (`60s`) → `openweathermap` → `function` (`Outputs = 2`) → 2× `debug` | Salvare `prevTemp` e `prevHum` in `context`; restituire `[tempMsg, humMsg]` con `"high"`, `"low"` o `"equal"`; gestire il 1° campione (`undefined`). |
+| **Ex 2 — Mean & Alert via File** | `Lab1.1`, `Lab1.2`, `Lab1.3` | Flow 1: `inject` (`60s`) → `openweathermap` → `function` → `file`<br>Flow 2: `inject` (`120s`) → `file in` → `debug`<br>Flow 3: `inject` → `file in` → `function` → `debug` | **File-based state sharing**: in `flows.json` il valore precedente usa `context`, ma la variante pura usa il file per salvare `{ prevTemp, mean }`. **Bug in `Lab1.3`**: l'`inject` non ha `repeat` (gira solo al boot) e `AllertFilter` non fa `parseFloat()`. |
 | **Ex 3 — Refactor con Context Scope** | *(variante di Ex 2)* | Stessi 3 flow di Ex 2 senza `file` / `file in` | **`context`** per `prevTemp` (privato del nodo 1), **`flow`** se i 3 flussi sono sullo stesso tab oppure **`global`** se sono su 3 tab diversi! |
-| **Ex 4 — MQTT Max Tracker** | `Lab1.4` | `mqtt in` (`mqtt.neslab.it:3200`, `neslabpolimi/smartcity/milan`) $\to$ `function` $\to$ `debug` | Inizializzare i massimi a `0` (`context.get(k) ?? 0`); gestire campi assenti (`null`/`undefined`) per sensori diversi; stampare solo quando almeno un massimo cresce (`if (!changed) return null`). |
-| **Ex 5 — HTTP Pollen Log** | `Lab1.5` + `Lab1.6` | Flow 1: `inject` (`120s`) $\to$ `http request` (`ret: obj`) $\to$ `function` $\to$ `file`<br>Flow 2: `inject` (`240s`) $\to$ `file in` $\to$ `json` $\to$ `debug` | `Return = a parsed JSON object`. **Note su `flows.json`**: in `Lab1.5` `repeat` è `60` invece di `120`, e in `PollenFilter` c'è il refuso `__msgid__` invece di `_msgid`. `Lab1.6` in `flows.json` è la 2ª parte dell'Ex 5! |
-| **Ex 6 — HTTP UV Index & Forecast** | *(da completare)* | `inject` (manuale) $\to$ `http request` (`ret: obj`) $\to$ `function` (`Outputs = 2`) $\to$ `debug` + `switch`/`file` | Separare `msg.payload.now.uvi` da `msg.payload.forecast`; filtrare `forecast` **solo per la data odierna** (`rest of the day`) per calcolare la media; loggare su file se `now.uvi > threshold`. |
+| **Ex 4 — MQTT Max Tracker** | `Lab1.4` | `mqtt in` (`mqtt.neslab.it:3200`, `neslabpolimi/smartcity/milan`) → `function` → `debug` | Inizializzare i massimi a `0` (`context.get(k) ?? 0`); gestire campi assenti (`null`/`undefined`) per sensori diversi; stampare solo quando almeno un massimo cresce (`if (!changed) return null`). |
+| **Ex 5 — HTTP Pollen Log** | `Lab1.5` + `Lab1.6` | Flow 1: `inject` (`120s`) → `http request` (`ret: obj`) → `function` → `file`<br>Flow 2: `inject` (`240s`) → `file in` → `json` → `debug` | `Return = a parsed JSON object`. **Note su `flows.json`**: in `Lab1.5` `repeat` è `60` invece di `120`, e in `PollenFilter` c'è il refuso `__msgid__` invece di `_msgid`. `Lab1.6` in `flows.json` è la 2ª parte dell'Ex 5! |
+| **Ex 6 — HTTP UV Index & Forecast** | *(da completare)* | `inject` (manuale) → `http request` (`ret: obj`) → `function` (`Outputs = 2`) → `debug` + `switch`/`file` | Separare `msg.payload.now.uvi` da `msg.payload.forecast`; filtrare `forecast` **solo per la data odierna** (`rest of the day`) per calcolare la media; loggare su file se `now.uvi > threshold`. |
 
 ---
 
 ### 8.2 Soluzioni & Snippet Pronti per Ogni Esercizio
 
 #### Exercise 1 — Multi-Output Function Node per Temperatura & Umidità
-Configura il nodo `function` con **Setup $\to$ `Outputs = 2`** (uscita 1 = temperatura, uscita 2 = umidità):
+Configura il nodo `function` con **Setup → `Outputs = 2`** (uscita 1 = temperatura, uscita 2 = umidità):
 ```js
 const temp = msg.payload.tempc;
 const hum  = msg.payload.humidity;
@@ -410,7 +428,7 @@ return [
 #### Exercise 2 — Media Temperatura & Alert tramite File (Variante 100% File-Based + Fix `Lab1.3`)
 Se vuoi seguire alla lettera *"Use a file to compute the mean and store any useful state"*, salva un oggetto JSON `{ "prevTemp": ..., "mean": ... }` nel file (es. `weather_state.json` con `Overwrite file = true`):
 
-- **Flow 1 (ogni 60s)**: `inject (60s)` $\to$ `openweathermap` $\to$ `function (salva temp in msg.currTemp)` $\to$ `file in (leggi JSON)` $\to$ `json (to Object)` $\to$ `function (calcola media)` $\to$ `file (overwrite)`:
+- **Flow 1 (ogni 60s)**: `inject (60s)` → `openweathermap` → `function (salva temp in msg.currTemp)` → `file in (leggi JSON)` → `json (to Object)` → `function (calcola media)` → `file (overwrite)`:
   ```js
   // Alternativa più semplice usata in Lab1.1: context per prevTemp + file average.txt per la media
   const newTemp = msg.payload.tempc;
@@ -511,7 +529,7 @@ Usa `global` se i 3 flussi sono in **tab diversi** (oppure `flow` se li metti su
 #### Exercise 5 — HTTP GET Open-Meteo Pollen & Log su File
 - **Endpoint**: `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=45.4643&longitude=9.1895&current=alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&forecast_days=1`
 - **Struttura risposta**: `msg.payload.current` contiene `{ time, interval, alder_pollen, birch_pollen, grass_pollen, mugwort_pollen, olive_pollen, ragweed_pollen }` e `msg.payload.current_units` le unità (`grains/m³`).
-- **Flow 1 (`inject repeat = 120s` $\to$ `http request [ret=obj]` $\to$ `PollenFilter` $\to$ `file`)**:
+- **Flow 1 (`inject repeat = 120s` → `http request [ret=obj]` → `PollenFilter` → `file`)**:
   ```js
   const pollenValue = msg.payload?.current;
   const pollenUnits = msg.payload?.current_units;
@@ -526,7 +544,7 @@ Usa `global` se i 3 flussi sono in **tab diversi** (oppure `flow` se li metti su
       }
   };
   ```
-- **Flow 2 (`inject repeat = 240s` $\to$ `file in` $\to$ `json` $\to$ `debug`)**:
+- **Flow 2 (`inject repeat = 240s` → `file in` → `json` → `debug`)**:
   - Se il nodo `file` in Flow 1 usa `Overwrite file = true`, `file in` (`utf8 string`) + `json` restituisce l'oggetto JS dell'ultimo log.
   - Se invece il nodo `file` usa `Append to file = false` + `Add newline`, imposta `file in` su **`one msg per line`** prima del nodo `json`!
 
@@ -547,8 +565,8 @@ Usa `global` se i 3 flussi sono in **tab diversi** (oppure `flow` se li metti su
   ```
   > ⚠️ **Attenzione**: `forecast` contiene le ore dei **prossimi giorni** (non solo oggi)! Per calcolare *"the mean value for the rest of the day"*, devi filtrare solo le entry di `forecast` con la **stessa data** di `now.time` (i primi 10 caratteri ISO `YYYY-MM-DD`).
 - **Architettura consigliata**:
-  `inject (manuale)` $\to$ `http request (GET, ret = parsed JSON object)` $\to$ `function (Outputs = 2)`:
-  - **Uscita 1** (`now.uvi`): collegata sia a `debug` sia a un `switch` (`msg.payload > 3` [soglia manuale]) $\to$ `file` (log dell'indice su file).
+  `inject (manuale)` → `http request (GET, ret = parsed JSON object)` → `function (Outputs = 2)`:
+  - **Uscita 1** (`now.uvi`): collegata sia a `debug` sia a un `switch` (`msg.payload > 3` [soglia manuale]) → `file` (log dell'indice su file).
   - **Uscita 2** (`forecastMeanToday`): collegata a `debug`.
 - **Codice del nodo `function` (`Outputs = 2`)**:
   ```js
@@ -624,7 +642,7 @@ Quando un utente scrive su Telegram, `chatbot-telegram-receive` emette un `msg` 
 
 ### 9.3 Nodo `Text` (`chatbot-message`) & Sintassi Handlebars
 Come suggerito dall'*Hint* di Exercise 5-1, il nodo **`Text`** (`chatbot-message` nella palette RedBot) è molto più potente di un testo statico:
-- **Preserva il contesto di chat anche se un nodo intermedio sovrascrive `msg.payload`**: ad esempio, se colleghi `chatbot-telegram-receive` $\to$ `function` $\to$ `openweathermap` $\to$ `chatbot-message` (`Text`) $\to$ `chatbot-telegram-send`:
+- **Preserva il contesto di chat anche se un nodo intermedio sovrascrive `msg.payload`**: ad esempio, se colleghi `chatbot-telegram-receive` → `function` → `openweathermap` → `chatbot-message` (`Text`) → `chatbot-telegram-send`:
   - `openweathermap` sostituisce `msg.payload` con `{ tempc, temp_minc, temp_maxc, humidity, ... }`, ma **mantiene intatti** `msg.originalMessage` e `msg.chat()`.
   - `Text` (`chatbot-message`) legge comunque `chatId` / `messageId` da `msg.originalMessage` e `msg.chat()`, e ricostruisce il payload `{ type: "message", content: "...", chatId, inbound: false }`!
 - **Variabili Handlebars supportate nel testo**:
@@ -653,9 +671,9 @@ Come suggerito dall'*Hint* di Exercise 5-1, il nodo **`Text`** (`chatbot-message
 
 | Esercizio | Tab / File di Riferimento | Nodi Principali | Concetto Chiave / Cosa Verificare |
 | :--- | :--- | :--- | :--- |
-| **Ex 5-0 — Bot Base (Example)** | `Exercise 5-0` ([`exercise8-0.json`](../lab/lab2/exercise8-0.json)) | `chatbot-telegram-receive` $\to$ `function` $\to$ `chatbot-telegram-send` (+ `debug`) | Controllo su `msg.payload.content`; pulizia obbligatoria `delete msg.ts; delete msg.transport; msg.payload.inbound = false; msg.payload.fallback = null;`. |
-| **Ex 5-1 — Bot Meteo Milano/Roma** | `Exercise 5-0` in [`lab/lab2/flows.json`](../lab/lab2/flows.json) *(Milano già fatta)* | `chatbot-telegram-receive` $\to$ `function` (`Outputs = 3`) $\to$ 2× `openweathermap` $\to$ 2× `chatbot-message` (`Text`) $\to$ `chatbot-telegram-send` | In `flows.json` è implementato il ramo Milano (`MilanOW` $\to$ `WeatherResponse`); per completare Ex 5-1 aggiungi il 2° ramo `openweathermap` per **Rome, IT** (porta dedicata sul `function`). |
-| **Ex 5-2 — Saluto + Log Persistente Utenti** | *(estensione di Ex 5-1)* | `function` (parser `"My name is ..."`) + `flow.get/set(..., "file")` **oppure** nodo `file` (`Append`) + `chatbot-message` / `chatbot-telegram-send` | Estrarre il nome (`"My name is Luca!"` $\to$ `"Hello Luca!"`) e salvare in modo persistente i nomi/username visti finora tra riavvii e deploy. |
+| **Ex 5-0 — Bot Base (Example)** | `Exercise 5-0` ([`exercise8-0.json`](../lab/lab2/exercise8-0.json)) | `chatbot-telegram-receive` → `function` → `chatbot-telegram-send` (+ `debug`) | Controllo su `msg.payload.content`; pulizia obbligatoria `delete msg.ts; delete msg.transport; msg.payload.inbound = false; msg.payload.fallback = null;`. |
+| **Ex 5-1 — Bot Meteo Milano/Roma** | `Lab 2 - Exercises` (unificato in Ex 5-2) & `Exercise 5-0` in [`lab/lab2/flows.json`](../lab/lab2/flows.json) | `chatbot-telegram-receive` → `function` (`Outputs = 3`) → 2× `openweathermap` (`Milan`, `Rome`) → **1×** `chatbot-message` (`Text`) → `chatbot-telegram-send` | Trucco pulito della soluzione del prof: entrambi i nodi `openweathermap` confluiscono nello **stesso** nodo `Text` usando `{{payload.location}}` e `{{payload.tempc}}`! |
+| **Ex 5-2 — Saluto + Log Persistente Utenti** | `Lab 2 - Exercises` in [`lab/lab2/flows.json`](../lab/lab2/flows.json) *(soluzione di riferimento)* | `function` (`Outputs = 4`) + 2× `openweathermap` + `chatbot-message` + `file` (`Append` su `userlog.bot`) + `chatbot-telegram-send` | Estende 5-0 e 5-1 nello **stesso flow**: saluta l'utente (`"My name is Luca"` → `"Hello Luca!"`) e appende lo username su `userlog.bot`. *(Opzionale: aggiungere `file in` + `catch` + `CheckDuplicate` per evitare duplicati.)* |
 
 ---
 
@@ -678,92 +696,62 @@ return msg;
 
 #### Exercise 5-1 — Aggiungere Temperatura Corrente per Milan & Rome
 - **Architettura consigliata** (`Outputs = 3` sul nodo `function`):
-  - **Uscita 1**: `openweathermap` (`City = Milan`, `Country = IT`) $\to$ `chatbot-message` (`Text`: `"The current temperature in Milan is {{payload.tempc}}C"`) $\to$ `chatbot-telegram-send`
-  - **Uscita 2**: `openweathermap` (`City = Rome`, `Country = IT`) $\to$ `chatbot-message` (`Text`: `"The current temperature in Rome is {{payload.tempc}}C"`) $\to$ `chatbot-telegram-send`
-  - **Uscita 3 (Fallback / Risposte testuali dirette)**: `chatbot-telegram-send`
-- **Codice del nodo `function` (`Outputs = 3`)**:
-  ```js
-  const text = (msg.payload?.content || "").trim();
-  const normalized = text.toLowerCase();
-
-  if (normalized === "what's your name?") {
-      msg.payload.content = "I am the NSDS Telegram Bot!";
-  } else if (normalized === "what is the temperature in milan?") {
-      return [msg, null, null];
-  } else if (normalized === "what is the temperature in rome?") {
-      return [null, msg, null];
-  } else {
-      msg.payload.content = "I don't get what you're asking...";
-  }
-
-  delete msg.ts;
-  delete msg.transport;
-  msg.payload.inbound = false;
-  msg.payload.fallback = null;
-  return [null, null, msg];
-  ```
-  > 💡 **Nota**: collegando `openweathermap` al nodo `Text` (`chatbot-message`), non devi ricostruire manualmente `inbound = false` o cancellare `msg.ts`: ci pensa il nodo `Text` e sostituisce `{{payload.tempc}}` col valore numerico della temperatura!
+  - **Uscita 1 (risposte dirette / fallback)**: `chatbot-telegram-send`
+  - **Uscita 2**: `openweathermap` (`City = Milan`, `Country = IT`) → **`Compose Message`** (`chatbot-message`)
+  - **Uscita 3**: `openweathermap` (`City = Rome`, `Country = IT`) → **`Compose Message`** (`chatbot-message`)
+  - **Un solo nodo `Compose Message`** (`chatbot-message`) condiviso da Milano e Roma → `chatbot-telegram-send`:
+    ```text
+    The temperature in {{payload.location}} is {{payload.tempc}}!
+    ```
+  > 💡 **Nota**: collegando `openweathermap` al nodo `Text` (`chatbot-message`), non devi ricostruire manualmente `inbound = false` o cancellare `msg.ts`: ci pensa il nodo `Text` e sostituisce `{{payload.location}}` e `{{payload.tempc}}` con i campi restituiti da OpenWeatherMap!
 
 #### Exercise 5-2 — Saluto Personalizzato & Log Persistente degli Usernames
-Estendi il `function` di Ex 5-1 aggiungendo una **4ª uscita** collegata a un nodo `file` (`Append to file = false`, `Add newline = true`, es. `lab/lab2/data/usernames.txt`) **oppure** usando direttamente il persistent context store `"file"` (`localfilesystem` già attivo in `settings.js`):
+**Soluzione di riferimento del docente** (implementata nel tab **`Lab 2 - Exercises`** di [`lab/lab2/flows.json`](../lab/lab2/flows.json)):
 
-- **Codice del nodo `function` (`Outputs = 4`: `[MilanOW, RomeOW, TelegramSend, FileLog]`)**:
+- **Architettura (`Outputs = 4` su `Compute Answer`)**:
+  - **Uscita 1** → `chatbot-telegram-send` (risposte dirette: `"What's your name?"`, `"Hello <username>!"`, fallback)
+  - **Uscita 2** → `Milano's Weather` (`openweathermap`) → `Compose Message` → `chatbot-telegram-send`
+  - **Uscita 3** → `Rome's Weather` (`openweathermap`) → `Compose Message` → `chatbot-telegram-send`
+  - **Uscita 4** → `Append to User Log` (`file`: `filename = "userlog.bot"`, `overwriteFile = "false"`, `appendNewline = true`) + `debug`
+
+- **Codice del nodo `Compute Answer` (`Outputs = 4`)**:
   ```js
-  const text = (msg.payload?.content || "").trim();
-  const normalized = text.toLowerCase();
-
-  if (normalized === "what's your name?") {
+  if (msg.payload.content == "What's your name?") {
       msg.payload.content = "I am the NSDS Telegram Bot!";
-  } else if (normalized === "what is the temperature in milan?") {
+      delete msg.ts;
+      delete msg.transport;
+      msg.payload.inbound = false;
+      msg.payload.fallback = null;
       return [msg, null, null, null];
-  } else if (normalized === "what is the temperature in rome?") {
+  } else if (msg.payload.content.startsWith("My name is")) {
+      let username = msg.payload.content.substring(11);
+      msg.payload.content = "Hello " + username + "!";
+      delete msg.ts;
+      delete msg.transport;
+      msg.payload.inbound = false;
+      msg.payload.fallback = null;
+      let fileMsg = {
+          payload: username
+      };
+      return [msg, null, null, fileMsg];
+  } else if (msg.payload.content == "What's the temperature in Milan?") {
       return [null, msg, null, null];
+  } else if (msg.payload.content == "What's the temperature in Rome?") {
+      return [null, null, msg, null];
   } else {
-      const match = text.match(/^my name is\s+(.+?)[!.]?$/i);
-      if (match) {
-          const userName = match[1].trim();
-          const tgUsername = msg.originalMessage?.from?.username || null;
-
-          // 1) Persistenza in context store "file" (lista deduplicata su disco)
-          const seen = flow.get("seenUsernames", "file") || [];
-          const entry = tgUsername ? `${userName} (@${tgUsername})` : userName;
-          if (!seen.includes(entry)) {
-              seen.push(entry);
-              flow.set("seenUsernames", seen, "file");
-          }
-
-          // 2) Risposta su Telegram (uscita 3) + riga di log su file (uscita 4)
-          msg.payload.content = `Hello ${userName}!`;
-          delete msg.ts;
-          delete msg.transport;
-          msg.payload.inbound = false;
-          msg.payload.fallback = null;
-
-          const logMsg = {
-              payload: `${new Date().toISOString()} - ${entry}`
-          };
-          return [null, null, msg, logMsg];
-      }
-
-      if (normalized === "/users") {
-          const seen = flow.get("seenUsernames", "file") || [];
-          msg.payload.content = seen.length > 0
-              ? `Seen users: ${seen.join(", ")}`
-              : "No users seen yet.";
-      } else {
-          msg.payload.content = "I don't get what you're asking...";
-      }
+      msg.payload.content = "I don't get what you're asking...";
+      delete msg.ts;
+      delete msg.transport;
+      msg.payload.inbound = false;
+      msg.payload.fallback = null;
+      return [msg, null, null, null];
   }
-
-  delete msg.ts;
-  delete msg.transport;
-  msg.payload.inbound = false;
-  msg.payload.fallback = null;
-  return [null, null, msg, null];
   ```
-  > ⚠️ **Attenzione ai tipi di messaggio**:
-  > - Su Telegram un utente potrebbe inviare sticker, foto o posizione (`msg.payload.content` non è una stringa): usare `(msg.payload?.content || "")` (o `typeof msg.payload?.content === "string"`) evita errori `TypeError` nel nodo `function`.
-  > - Usando **sia** `flow.set("seenUsernames", seen, "file")` **sia** il nodo `file` in `Append`, sei coperto qualunque modalità di persistenza venga richiesta all'esame!
+
+- **Miglioramenti pratici rispetto alla soluzione base (utili in esame)**:
+  1. **Pulizia punteggiatura sul nome**: nella soluzione del prof `substring(11)` su `"My name is Luca!"` mantiene il `!` finale e produce `"Hello Luca!!"`. Con regex `const m = raw.match(/^my\s+name\s+is\s+([A-Za-z0-9À-ÿ\s]+?)[!?.]*$/i);` (oppure `raw.match(/[A-Za-z0-9]+/g)`) ottieni `"Luca"` pulito preservando la maiuscola.
+  2. **Protezione da messaggi non testuali**: su Telegram un utente può inviare sticker/foto (`msg.payload.content` non è stringa); fare `const raw = typeof msg.payload?.content === "string" ? msg.payload.content.trim() : "";` evita `TypeError` su `.startsWith(...)`.
+  3. **Deduplicazione persistente su file**: la soluzione del prof fa semplice `append` su `userlog.bot` (quindi se `"Luca"` scrive 2 volte appare 2 volte). Se una traccia richiede **zero duplicati** in modo portabile, inserisci sull'uscita 4 la catena **`file in` → (`catch` per file mancante) → `CheckDuplicate` → `file` (`append`)** vista nella [Sezione 4.1](#41-condivisione-tramite-file-file--file-in) (e mai un `Set` dentro `context(..., "file")`!).
 
 ---
 
@@ -848,7 +836,7 @@ return city === "Milano" ? [msg, null, null] : [null, msg, null];
 
 ### 12.3 Pattern 2 — OpenWeatherMap `5 day forecast` (`wtype: "forecast"`)
 - Con **`current`**: `msg.payload` è un **oggetto singolo** del meteo attuale (`tempc`, `detail`, `windspeed`). **Sbagliato** per previsioni a 1–2 giorni!
-- Con **`forecast`**: `msg.payload` è un **array di 40 elementi** (slot ogni **3 ore** $\to$ 8 slot/giorno $\times$ 5 giorni). Ogni elemento `entry = msg.payload[x]` contiene:
+- Con **`forecast`**: `msg.payload` è un **array di 40 elementi** (slot ogni **3 ore** → 8 slot/giorno × 5 giorni). Ogni elemento `entry = msg.payload[x]` contiene:
   - `entry.weather[0].description` (es. `"few clouds"`)
   - `entry.wind.speed` (es. `0.35`, in m/s)
   - `entry.dt` (timestamp Unix in secondi) e `entry.dt_txt` (es. `"2026-11-20 12:00:00"` UTC)
@@ -935,12 +923,14 @@ return msg;
 - [ ] **Bot config**: imposta lo stesso config node sia in `bot` (development) sia in `botProduction` su `Telegram In` e `Telegram Out`.
 - [ ] **Un solo tab pulito** (rinominato `nodered-groupXX`): rimuovi tab di test/bozze, broker MQTT inutilizzati, nodi `comment` e `debug` superflui.
 - [ ] **Zip `nodered-groupXX.zip`** contenente **solo** `flows.json` e `README.md`.
-- [ ] **`README.md`** completo con: Group ID, nomi dei membri, descrizione dei flussi (**$\le$ 200 parole**: chi manda cosa a chi e quando), eventuali estensioni extra oltre a quelle dei lab, URL del bot (`https://t.me/...`), API key del Telegram Bot.
+- [ ] **`README.md`** completo con: Group ID, nomi dei membri, descrizione dei flussi (**≤ 200 parole**: chi manda cosa a chi e quando), eventuali estensioni extra oltre a quelle dei lab, URL del bot (`https://t.me/...`), API key del Telegram Bot.
 
 ---
 
 ## 13. Riferimento Rapido JS — Parsing di Stringhe, Tokenizzazione & Regex
 
+> **Guida dedicata separata**: per un prontuario esteso e stampabile solo su tokenizzazione, regex, pattern per Telegram Bot e trappole JS, vedi [`JS_String_Tokenization_Cheatsheet.md`](./JS_String_Tokenization_Cheatsheet.md) / [`JS_String_Tokenization_Cheatsheet.pdf`](./JS_String_Tokenization_Cheatsheet.pdf).
+>
 > **Regola fondamentale**: in JavaScript le stringhe sono **immutabili**. Nessun metodo modifica la stringa originale; tutti restituiscono una **nuova stringa** o un nuovo valore (array, booleano, numero).
 
 ### 13.1 Pulizia e Normalizzazione (Pre-processing)
@@ -948,10 +938,10 @@ Prima di fare parsing o confronti, pulisci quasi sempre spazi superflui, puntegg
 
 | Metodo | Cosa fa | Esempio |
 | :--- | :--- | :--- |
-| `.trim()` | Rimuove spazi, tab e a capo all'inizio e alla fine | `"  ciao \n".trim()` $\to$ `"ciao"` |
-| `.toLowerCase()` / `.toUpperCase()` | Uniforma il case (essenziale per confronti) | `"Milano".toLowerCase()` $\to$ `"milano"` |
-| `.replace(a, b)` | Sostituisce la **prima** occorrenza (o **tutte** con regex `/g`) | `"a-b-c".replace(/-/g, " ")` $\to$ `"a b c"` |
-| `.replaceAll(a, b)` | Sostituisce tutte le occorrenze di una sottostringa | `"1,2,3".replaceAll(",", ".")` $\to$ `"1.2.3"` |
+| `.trim()` | Rimuove spazi, tab e a capo all'inizio e alla fine | `"  ciao \n".trim()` → `"ciao"` |
+| `.toLowerCase()` / `.toUpperCase()` | Uniforma il case (essenziale per confronti) | `"Milano".toLowerCase()` → `"milano"` |
+| `.replace(a, b)` | Sostituisce la **prima** occorrenza (o **tutte** con regex `/g`) | `"a-b-c".replace(/-/g, " ")` → `"a b c"` |
+| `.replaceAll(a, b)` | Sostituisce tutte le occorrenze di una sottostringa | `"1,2,3".replaceAll(",", ".")` → `"1.2.3"` |
 
 ---
 
@@ -959,9 +949,9 @@ Prima di fare parsing o confronti, pulisci quasi sempre spazi superflui, puntegg
 Utili quando la struttura del testo è fissa o basata su delimitatori/posizioni note:
 
 - **Controllo e posizione**:
-  - `.includes(sub)` $\to$ `true` / `false` (verifica se contiene `sub`)
-  - `.startsWith(sub)` / `.endsWith(sub)` $\to$ `true` / `false`
-  - `.indexOf(sub)` $\to$ indice della prima occorrenza, oppure `-1` se assente
+  - `.includes(sub)` → `true` / `false` (verifica se contiene `sub`)
+  - `.startsWith(sub)` / `.endsWith(sub)` → `true` / `false`
+  - `.indexOf(sub)` → indice della prima occorrenza, oppure `-1` se assente
 - **Taglio (Slicing)** — preferire sempre `.slice()` a `.substring()` perché supporta gli indici negativi:
   ```js
   const str = "JavaScript";
@@ -1003,11 +993,11 @@ const tokensIT = "Città: 10€".match(/[\p{L}\p{N}]+/gu) || [];
 // ["Città", "10"]
 ```
 **Anatomia di `raw.toLowerCase().match(/[a-z0-9]+/g) || []`**:
-1. `raw.toLowerCase()` $\to$ converte tutto in minuscolo (coerente con `a-z`).
-2. `[a-z0-9]` $\to$ accetta una lettera minuscola `a`–`z` o una cifra `0`–`9`.
-3. `+` $\to$ 1 o più caratteri consecutivi (cattura l'intera parola, non singole lettere).
-4. `g` $\to$ flag *global*: restituisce **tutte** le corrispondenze, non solo la prima.
-5. `|| []` $\to$ rete di sicurezza: se `.match()` non trova nulla restituisce **`null`**, che viene convertito in `[]`.
+1. `raw.toLowerCase()` → converte tutto in minuscolo (coerente con `a-z`).
+2. `[a-z0-9]` → accetta una lettera minuscola `a`–`z` o una cifra `0`–`9`.
+3. `+` → 1 o più caratteri consecutivi (cattura l'intera parola, non singole lettere).
+4. `g` → flag *global*: restituisce **tutte** le corrispondenze, non solo la prima.
+5. `|| []` → rete di sicurezza: se `.match()` non trova nulla restituisce **`null`**, che viene convertito in `[]`.
 
 #### Approccio 3 — Tokenizzatore tipizzato (Mini-Lexer con `regex.exec()`)
 Quando serve conoscere anche il **tipo** di ogni token (`NUMBER`, `WORD`, `OPERATOR`):
@@ -1068,7 +1058,7 @@ const regexDinamica = new RegExp("\\b" + parola + "\\b", "i");
 - **Sempre un singolo carattere**: `[a-z]` cattura 1 lettera; per una parola serve un quantificatore (`[a-z]+`).
 - **Elenco**: `/c[ao]sa/g` matcha `"casa"` e `"cosa"`.
 - **Intervalli (ranges)**: `[a-z]`, `[A-Z]`, `[0-9]`, `[a-zA-Z0-9_]`.
-- **Negazione con `^` all'inizio**: `/[^0-9]+/g` su `"123abc45"` $\to$ `["abc"]`. *(Se `^` non è in prima posizione, es. `[a^b]`, cerca il carattere letterale `^`.)*
+- **Negazione con `^` all'inizio**: `/[^0-9]+/g` su `"123abc45"` → `["abc"]`. *(Se `^` non è in prima posizione, es. `[a^b]`, cerca il carattere letterale `^`.)*
 - **Caratteri speciali disattivati**: dentro `[.?!]` i simboli `.`, `?`, `!`, `+`, `*` sono cercati letteralmente. Unici caratteri speciali dentro `[...]`: `]`, `\`, `^` (all'inizio) e `-` (mettilo alla fine per un trattino letterale: `[a-z-]`).
 
 #### I 4 metodi Regex & comportamento di `.match()`
@@ -1095,9 +1085,9 @@ testo.replace(/\d+/g, "XXX");         // "Ordine #XXX confermato, totale: XXX eu
 #### Da Stringa a Numero
 | Metodo | Comportamento | Esempio |
 | :--- | :--- | :--- |
-| `Number(str)` | Converte l'intera stringa; testo extra $\to$ `NaN` | `Number("42")` $\to$ `42` \| `Number("42px")` $\to$ `NaN` |
-| `parseInt(str, 10)` | Legge un intero dall'inizio e ignora il resto | `parseInt("42px", 10)` $\to$ `42` |
-| `parseFloat(str)` | Legge un decimale dall'inizio (separatore `.`) | `parseFloat("3.14m")` $\to$ `3.14` |
+| `Number(str)` | Converte l'intera stringa; testo extra → `NaN` | `Number("42")` → `42` \| `Number("42px")` → `NaN` |
+| `parseInt(str, 10)` | Legge un intero dall'inizio e ignora il resto | `parseInt("42px", 10)` → `42` |
+| `parseFloat(str)` | Legge un decimale dall'inizio (separatore `.`) | `parseFloat("3.14m")` → `3.14` |
 
 > Verifica sempre il fallimento con **`Number.isNaN(val)`** (mai `val === NaN`, che è sempre `false`).
 
@@ -1131,7 +1121,7 @@ for (const coppia of query.split("&")) {
 ```
 
 #### Trappole d'Esame (Errori Frequenti)
-1. **Dimenticare `|| []` dopo `.match()`**: se non c'è match restituisce `null` $\to$ `.length` / `.includes()` / `.map()` lanciano `TypeError`.
+1. **Dimenticare `|| []` dopo `.match()`**: se non c'è match restituisce `null` → `.length` / `.includes()` / `.map()` lanciano `TypeError`.
 2. **Usare `for (let tok in arr)` al posto di `for (let tok of arr)`**: `in` itera sugli **indici** (`"0"`, `"1"`, ...), **non** sui token!
 3. **Chiamare `.trim()` pensando di ottenere un array**: `.trim()` restituisce una stringa; serve `.split(/\s+/)` o `.match(...)`.
 4. **Usare `.split(" ")` su spazi multipli**: genera stringhe vuote `""` nell'array. Usa `.trim().split(/\s+/)`.
@@ -1149,9 +1139,9 @@ for (const coppia of query.split("&")) {
 ### 14.1 Requisiti Tipici della Traccia
 - Interfaccia Telegram verso **OpenWeatherMap** (`wtype: "current"`) per **qualsiasi località** di `openweathermap.org/find` (non più solo città fisse!).
 - Tre comandi:
-  - `QUERY <location> <country>` $\to$ `"The temperature in Milan is 3C!"`
-  - `TRACK <location> <country>` $\to$ aggiunge la località alle preferenze **di quello specifico utente** e risponde `"Tracking temperature for Milan!"`
-  - `REPORT` $\to$ invia la temperatura attuale di **tutte** le località salvate dall'utente corrente (un messaggio per città).
+  - `QUERY <location> <country>` → `"The temperature in Milan is 3C!"`
+  - `TRACK <location> <country>` → aggiunge la località alle preferenze **di quello specifico utente** e risponde `"Tracking temperature for Milan!"`
+  - `REPORT` → invia la temperatura attuale di **tutte** le località salvate dall'utente corrente (un messaggio per città).
 - **Multi-utente obbligatorio**: utenti diversi hanno liste indipendenti.
 - **Vincolo RedBot sul nodo `Text` (`chatbot-message`)**: può usare Handlebars **solo su `msg.payload`** (es. `{{payload.message}}` o `{{payload.tempc}}` / `{{payload.location}}`), **non** su proprietà custom come `{{location.city}}`.
 
@@ -1164,7 +1154,7 @@ Telegram In ─▶ Filter (2 uscite) ─┬─[Out 1: QUERY / REPORT]─▶ Temp
                                   └─[Out 2: TRACK / Error]─────────────────────────────────────────▶ ReplyMessage ─▶ Telegram Out
 ```
 - **Singolo nodo `Temperature OW`** (`wtype: "current"`, campi `city` e `country` **vuoti**): legge dinamicamente `msg.location = { city, country }`.
-- **Riuso completo dello stesso ramo** sia per `QUERY` (1 messaggio) sia per `REPORT` (array di $K$ messaggi clonati).
+- **Riuso completo dello stesso ramo** sia per `QUERY` (1 messaggio) sia per `REPORT` (array di *K* messaggi clonati).
 - **Singolo nodo `ReplyMessage`** (`chatbot-message`) con template `{{payload.message}}`, alimentato sia da `MessageBuilder` sia da `Filter` (Out 2: conferma `TRACK` ed eventuali messaggi di fallback).
   - *(Variante ancora più corta)*: poiché `openweathermap` scrive il nome città anche in `msg.payload.location`, il ramo `QUERY`/`REPORT` può andare anche direttamente a un nodo `Text` dedicato con `The temperature in {{payload.location}} is {{payload.tempc}}C!`.
 
@@ -1217,7 +1207,7 @@ if (!alreadyTracked) {
 msg.payload.message = "Tracking temperature for " + queryCity + "!";
 return [null, msg];
 ```
-*(Se servisse anche persistenza tra riavvii portabile su qualsiasi PC senza modificare `settings.js`, usa `flow.get/set("userPrefs")` + nodo `file` (`Overwrite`) su `TRACK` e un piccolo flow `inject (once: true)` $\to$ `file in` $\to$ `function` che fa `JSON.parse` all'avvio.)*
+*(Se servisse anche persistenza tra riavvii portabile su qualsiasi PC senza modificare `settings.js`, usa `flow.get/set("userPrefs")` + nodo `file` (`Overwrite`) su `TRACK` e un piccolo flow `inject (once: true)` → `file in` → `function` che fa `JSON.parse` all'avvio.)*
 
 ---
 

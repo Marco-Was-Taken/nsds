@@ -1,21 +1,23 @@
 param(
-    [Parameter(Mandatory = $true)]
-    [string]$MainClass,
+    [Parameter(Mandatory = $false)]
+    [string]$MainClass = "",
 
-    [ValidateSet("template", "tutorial", "exam")]
+    [ValidateSet("template", "tutorial", "practice", "2022", "2023", "2024", "2025", "exam", "lab1", "lab2")]
     [string]$Module = "template",
 
-    [string[]]$AppArgs = @()
+    [string[]]$AppArgs = @(),
+
+    [string]$JavaFile = ""
 )
 
 $ErrorActionPreference = "Stop"
 
-# Pick a Spark 4.3-compatible JDK (Java 21 preferred because spark-tutorial targets Java 21; fallback to Java 17)
+# Pick a Spark 4.3-compatible JDK (Java 17 preferred to match all POMs & WSL2 OpenJDK 17; fallback to Java 21)
 $jdkCandidates = @(
-    "C:\Program Files\Java\jdk-21",
-    (Get-ChildItem "$env:USERPROFILE\.jdks" -Directory -Filter "*21*" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
     (Get-ChildItem "$env:USERPROFILE\.jdks" -Directory -Filter "*17*" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
-    "C:\Program Files\Java\jdk-17"
+    "C:\Program Files\Java\jdk-17",
+    "C:\Program Files\Java\jdk-21",
+    (Get-ChildItem "$env:USERPROFILE\.jdks" -Directory -Filter "*21*" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)
 ) | Where-Object { $_ -and (Test-Path (Join-Path $_ "bin\java.exe")) }
 
 if ($jdkCandidates.Count -gt 0) {
@@ -33,11 +35,59 @@ if ($jdkCandidates.Count -gt 0) {
 $env:SPARK_LOCAL_IP = "127.0.0.1"
 
 $sparkDir = $PSScriptRoot
-$repoRoot = Split-Path -Parent $sparkDir
-$moduleDir = switch ($Module) {
-    "exam"     { "spark-exam" }
-    "tutorial" { "spark-tutorial" }
-    default    { "spark-lab-template" }
+$pomDir = $sparkDir
+if ($JavaFile) {
+    if (-not (Test-Path $JavaFile)) {
+        throw "Java file not found: $JavaFile"
+    }
+    $resolvedFile = (Resolve-Path $JavaFile).Path
+    $repoRoot = Split-Path $sparkDir -Parent
+
+    $dir = Split-Path $resolvedFile -Parent
+    $foundModule = $null
+    while ($dir -and ($dir.Length -ge $repoRoot.Length)) {
+        if (Test-Path (Join-Path $dir "pom.xml")) {
+            $foundModule = $dir
+            break
+        }
+        $dir = Split-Path $dir -Parent
+    }
+    if (-not $foundModule) {
+        throw "Could not find pom.xml for $resolvedFile"
+    }
+
+    $content = Get-Content $resolvedFile -Raw
+    $className = [System.IO.Path]::GetFileNameWithoutExtension($resolvedFile)
+    if ($content -match '(?m)^\s*package\s+([\w\.]+)\s*;') {
+        $MainClass = "$($Matches[1]).$className"
+    } else {
+        $MainClass = $className
+    }
+
+    if ($foundModule.StartsWith($sparkDir, [System.StringComparison]::OrdinalIgnoreCase)) {
+        $pomDir = $sparkDir
+    } else {
+        $pomDir = $repoRoot
+    }
+    $modulePath = $foundModule
+    $moduleDir = $foundModule.Substring($pomDir.Length).TrimStart('\', '/').Replace('\', '/')
+} else {
+    if (-not $MainClass) {
+        throw "Provide -MainClass or -JavaFile."
+    }
+    $moduleDir = switch ($Module) {
+        "exam"     { "spark-exam" }
+        "practice" { "spark-practice" }
+        "2022"     { "spark-practice/2022" }
+        "2023"     { "spark-practice/2023" }
+        "2024"     { "spark-practice/2024" }
+        "2025"     { "spark-practice/2025" }
+        "tutorial" { "spark-tutorial" }
+        "lab1"     { "lab/lab1" }
+        "lab2"     { "lab/lab2" }
+        default    { "spark-lab-template" }
+    }
+    $modulePath = Join-Path $sparkDir $moduleDir
 }
 
 # Required JVM module opens + driver bind props for Apache Spark 4.3 on Java 17/21
@@ -71,9 +121,9 @@ if ($AppArgs.Count -gt 0) {
 }
 $execArgsStr = $execArgsList -join " "
 
-Push-Location $repoRoot
+Push-Location $modulePath
 try {
-    & mvn -f (Join-Path $sparkDir "pom.xml") -pl $moduleDir compile exec:exec "-Dexec.executable=$javaExe" "-Dexec.args=$execArgsStr"
+    & mvn -f (Join-Path $pomDir "pom.xml") -pl $moduleDir compile exec:exec "-Dexec.executable=$javaExe" "-Dexec.args=$execArgsStr"
     if ($LASTEXITCODE -ne 0) {
         exit $LASTEXITCODE
     }
