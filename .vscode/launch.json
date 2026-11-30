@@ -1,0 +1,97 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spark: Current File (Java 17 - Local)",
+            "request": "launch",
+            "mainClass": "${file}",
+            "console": "integratedTerminal",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dspark.driver.host=127.0.0.1 -Dspark.driver.bindAddress=127.0.0.1",
+            "env": {
+                "SPARK_LOCAL_IP": "127.0.0.1"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Spark 2022: Cities (Local)",
+            "request": "launch",
+            "mainClass": "it.polimi.nsds.spark.lab.cities.Cities",
+            "projectName": "spark-practice-2022",
+            "cwd": "${workspaceFolder}/spark/spark-practice/2022",
+            "args": [
+                "local[4]",
+                "./"
+            ],
+            "console": "integratedTerminal",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dspark.driver.host=127.0.0.1 -Dspark.driver.bindAddress=127.0.0.1",
+            "env": {
+                "SPARK_LOCAL_IP": "127.0.0.1"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Spark 2023: SparkGroupXX (Local)",
+            "request": "launch",
+            "mainClass": "it.polimi.nsds.spark.SparkGroupXX",
+            "projectName": "spark-practice-2023",
+            "cwd": "${workspaceFolder}/spark/spark-practice/2023",
+            "args": [
+                "local[4]",
+                "./"
+            ],
+            "console": "integratedTerminal",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dspark.driver.host=127.0.0.1 -Dspark.driver.bindAddress=127.0.0.1",
+            "env": {
+                "SPARK_LOCAL_IP": "127.0.0.1"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Spark 2024: WebAccessAnalysisGroupXX (Local)",
+            "request": "launch",
+            "mainClass": "it.polimi.nsds.eval.WebAccessAnalysisGroupXX",
+            "projectName": "spark-practice-2024",
+            "cwd": "${workspaceFolder}/spark/spark-practice/2024",
+            "args": [
+                "local[4]",
+                "./"
+            ],
+            "console": "integratedTerminal",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dspark.driver.host=127.0.0.1 -Dspark.driver.bindAddress=127.0.0.1",
+            "env": {
+                "SPARK_LOCAL_IP": "127.0.0.1"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Spark 2025: ProductAnalyticsXX (Local)",
+            "request": "launch",
+            "mainClass": "it.polimi.nsds.eval.ProductAnalyticsXX",
+            "projectName": "spark-practice-2025",
+            "cwd": "${workspaceFolder}/spark/spark-practice/2025",
+            "console": "integratedTerminal",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dspark.driver.host=127.0.0.1 -Dspark.driver.bindAddress=127.0.0.1",
+            "env": {
+                "SPARK_LOCAL_IP": "127.0.0.1"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Spark Exam: SparkExamStarter (Local)",
+            "request": "launch",
+            "mainClass": "com.polimi.nsds.spark.exam.SparkExamStarter",
+            "projectName": "spark-exam",
+            "cwd": "${workspaceFolder}/spark/spark-exam",
+            "args": [
+                "local[4]",
+                "./"
+            ],
+            "console": "integratedTerminal",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dspark.driver.host=127.0.0.1 -Dspark.driver.bindAddress=127.0.0.1",
+            "env": {
+                "SPARK_LOCAL_IP": "127.0.0.1"
+            }
+        }
+    ]
+}
