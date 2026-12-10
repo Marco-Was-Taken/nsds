@@ -30,7 +30,8 @@ spark/
 │   ├── spark_02_batch.pdf                         # Lezione 2: Spark SQL, DataFrame, Dataset, Catalyst & Codegen
 │   └── spark_03_stream.pdf                        # Lezione 3: Spark Streaming (DStream), Structured Streaming, Event Time & Late Data
 ├── notes/
-│   └── Spark_Lecture_Notes.md                     # Appunti completi delle 3 lezioni & cheatsheet d'esame
+│   ├── Spark_Lecture_Notes.md                     # Appunti completi delle 3 lezioni & cheatsheet d'esame
+│   └── Spark_Labs_and_Practice_Notes.md           # Appunti su Lab 1–2 & Eval 2022–2025, pattern e bug comuni
 ├── lab/
 │   └── README.md                                  # Cartella per i futuri laboratori Spark
 ├── spark-lab-template/                            # 8 template Java riutilizzabili + dataset di esempio
@@ -154,5 +155,6 @@ Lo script [`run-spark.ps1`](./run-spark.ps1) seleziona automaticamente **JDK 17/
 ## 📚 Appunti & Template Pronti
 
 - **Appunti Completi delle 3 Lezioni & Trappole d'Esame**: [`notes/Spark_Lecture_Notes.md`](./notes/Spark_Lecture_Notes.md)
+- **Appunti su Laboratori & Practice (Lab 1–2, Eval 2022–2025)**: [`notes/Spark_Labs_and_Practice_Notes.md`](./notes/Spark_Labs_and_Practice_Notes.md)
 - **Indice dei Template & Tabella Decisionale**: [`spark-lab-template/README.md`](./spark-lab-template/README.md)
 - **Modulo d'Esame**: [`spark-exam/README.md`](./spark-exam/README.md)

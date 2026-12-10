@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeoutException;
 
-import static org.apache.spark.sql.functions.col;
+import static org.apache.spark.sql.functions.*;
 
 /*
  * Group number: XX
@@ -91,31 +91,61 @@ public class SparkGroupXX {
          * TODO: Enter your code below
          */
 
+        // Cache static DataFrames reused across queries and streaming micro-batches
+        courses.cache();
+        videos.cache();
+
         /*
          * Query Q1. Compute the total number of lecture hours per prof
          */
-
-        final Dataset<Row> q1 = null; // TODO
-
+        final Dataset<Row> q1 = profs
+                .join(courses, "course_name")
+                .groupBy("prof_name")
+                .agg(sum("course_hours").alias("total_hours"));
         q1.show();
 
         /*
          * Query Q2. For each course, compute the total duration of all the visualizations of videos of that course,
          * computed over a minute, updated every 10 seconds
          */
+        final Dataset<Row> visualizationDurationPerCourse = videos
+                .join(visualizations, col("video_id").equalTo(col("value")))
+                .groupBy(
+                        col("course_name"),
+                        window(col("timestamp"), "1 minute", "10 seconds")
+                )
+                .agg(sum("video_duration").alias("total_duration"));
 
-        final StreamingQuery q2 = null; // TODO
+        final StreamingQuery q2 = visualizationDurationPerCourse
+                .writeStream()
+                .outputMode("update")
+                .format("console")
+                .start();
 
         /*
          * Query Q3. For each video, compute the total number of visualizations of that video
          * with respect to the number of students in the course in which the video is used.
          */
+        final Dataset<Row> videoStudents = videos
+                .join(courses, "course_name")
+                .select("video_id", "course_students")
+                .cache();
 
-        final StreamingQuery q3 = null; // TODO
+        final Dataset<Row> visualizationsPerVideo = visualizations
+                .groupBy(col("value").alias("video_id"))
+                .agg(count("*").alias("num_visualizations"));
+
+        final StreamingQuery q3 = visualizationsPerVideo
+                .join(videoStudents, "video_id")
+                .withColumn("ratio", col("num_visualizations").divide(col("course_students")))
+                .select("video_id", "num_visualizations", "course_students", "ratio")
+                .writeStream()
+                .outputMode("update")
+                .format("console")
+                .start();
 
         try {
-            q2.awaitTermination();
-            q3.awaitTermination();
+            spark.streams().awaitAnyTermination();
         } catch (final StreamingQueryException e) {
             e.printStackTrace();
         }

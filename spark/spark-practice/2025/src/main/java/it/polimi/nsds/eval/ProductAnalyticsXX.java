@@ -114,7 +114,7 @@ public class ProductAnalyticsXX {
                                 col("difference")
                         );
 
-        StreamingQuery windowedDiff =
+            StreamingQuery windowedDiff =
                 diff.writeStream()
                         .outputMode("update")
                         .format("console")

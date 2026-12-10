@@ -38,3 +38,15 @@ spark/**/spark-warehouse/
 spark-warehouse/
 metastore_db/
 derby.log
+
+# Local WSL2 OpenMPI header cache for VS Code IntelliSense
+.vscode/openmpi-include/
+
+# MPI compiled binaries & object files
+mpi/**/bin/
+mpi/**/*.o
+mpi/**/*.out
+mpi/**/*.exe
+mpi/cmake-build-*/
+cmake-build-*/
+

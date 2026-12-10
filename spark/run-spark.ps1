@@ -34,6 +34,17 @@ if ($jdkCandidates.Count -gt 0) {
 # Avoid "Invalid Spark URL" errors on Windows hostnames containing underscores (e.g. Notebook_Marco)
 $env:SPARK_LOCAL_IP = "127.0.0.1"
 
+# Configure HADOOP_HOME for Windows Structured Streaming checkpointing if winutils.exe is installed
+if (-not $env:HADOOP_HOME -and (Test-Path "C:\hadoop\bin\winutils.exe")) {
+    $env:HADOOP_HOME = "C:\hadoop"
+}
+if ($env:HADOOP_HOME -and (Test-Path (Join-Path $env:HADOOP_HOME "bin"))) {
+    $hadoopBin = Join-Path $env:HADOOP_HOME "bin"
+    if (($env:PATH -split ';') -notcontains $hadoopBin) {
+        $env:PATH = "$hadoopBin;$env:PATH"
+    }
+}
+
 $sparkDir = $PSScriptRoot
 $pomDir = $sparkDir
 if ($JavaFile) {

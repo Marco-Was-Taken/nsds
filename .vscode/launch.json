@@ -2,6 +2,48 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "MPI: Run Current File (WSL2 - 4 procs)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "MPI: Compile & Run Current File (4 procs)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "MPI: Run Current File (WSL2 - Custom -np & Args)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "MPI: Compile & Run Current File (Custom -np & Args)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
             "type": "java",
             "name": "Spark: Current File (Java 17 - Local)",
             "request": "launch",
