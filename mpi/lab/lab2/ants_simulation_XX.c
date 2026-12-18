@@ -79,14 +79,13 @@ int main() {
   MPI_Comm_rank(MPI_COMM_WORLD, &rank);
   MPI_Comm_size(MPI_COMM_WORLD, &num_procs);
 
-  int ants_per_procs = num_ants / num_procs;
-
   if (num_ants % num_procs != 0) {
     if (rank == 0) printf("The number of ants must be a multiple of the number of processes.\n");
     MPI_Finalize();
     return 0;
-
   }
+
+  int ants_per_procs = num_ants / num_procs;
   
   srand(rank);
 
@@ -116,27 +115,26 @@ int main() {
     global_ants, ants_per_procs, MPI_FLOAT,
     local_ants, ants_per_procs, MPI_FLOAT, 0, MPI_COMM_WORLD
   );
- 
+
   // Iterative simulation
-  double center = rank == 0? compute_centre(global_ants) : 0; // TODO
-  
+  double center = rank == 0? compute_centre(global_ants) : 0;
+
   for (int iter=0; iter<num_iterations; iter++) {
     MPI_Bcast(
-      &center, 1, MPI_FLOAT,
+      &center, 1, MPI_DOUBLE,
       0, MPI_COMM_WORLD
     );
 
     for(int i = 0; i< ants_per_procs; i++){
       float f2 = find_f2(local_ants[i], center);
-
       float f1 = find_f1(food_sources, local_ants[i]);
 
       local_ants[i] = local_ants[i] + f1 + f2;
     }
-    
+
     MPI_Gather(
-      local_ants, ants_per_procs, MPI_INT,
-      global_ants, num_ants, MPI_INT, 0, MPI_COMM_WORLD 
+      local_ants, ants_per_procs, MPI_FLOAT,
+      global_ants, ants_per_procs, MPI_FLOAT, 0, MPI_COMM_WORLD
     );
 
     if (rank == 0) {

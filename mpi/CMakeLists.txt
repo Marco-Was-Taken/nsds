@@ -34,6 +34,22 @@ foreach(src ${PRACTICE_SOURCES})
     add_mpi_target("practice_${name}" ${src})
 endforeach()
 
+# Past-exam practice folders (e.g., mpi-practice/2025/*.c or mpi-practice/2025/src/*.c)
+file(GLOB PRACTICE_EXAM_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/mpi-practice/*/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/mpi-practice/*/src/*.c"
+)
+foreach(src ${PRACTICE_EXAM_SOURCES})
+    get_filename_component(parent_dir ${src} DIRECTORY)
+    get_filename_component(parent_name ${parent_dir} NAME)
+    if(parent_name STREQUAL "src")
+        get_filename_component(parent_dir ${parent_dir} DIRECTORY)
+        get_filename_component(parent_name ${parent_dir} NAME)
+    endif()
+    get_filename_component(name ${src} NAME_WE)
+    add_mpi_target("practice_${parent_name}_${name}" ${src})
+endforeach()
+
 # Exam files
 file(GLOB EXAM_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/mpi-exam/*.c")
 foreach(src ${EXAM_SOURCES})

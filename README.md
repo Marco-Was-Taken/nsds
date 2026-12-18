@@ -1,12 +1,13 @@
-# nsds — Akka, Kafka, Node-RED, Apache Spark & MPI
+# nsds — Akka, Kafka, Node-RED, Apache Spark, MPI & Contiki-NG
 
-Repository for **Networked Software for Distributed Systems (NSDS)** at **Politecnico di Milano**, organized into five self-contained sections:
+Repository for **Networked Software for Distributed Systems (NSDS)** at **Politecnico di Milano**, organized into six self-contained sections:
 
 - **[`akka/`](./akka/)**: Akka Classic (`akka-actor_2.13`) templates, lab solutions (`lab1-solutions`, `lab2-solutions`), past exams (`past-exam-2022`, `past-exam-2023`), lecture notes, and a ready-to-use **`akka/akka-exam/`** module.
 - **[`kafka/`](./kafka/)**: Apache Kafka (`kafka-clients`) templates ([`kafka-lab-template/`](./kafka/kafka-lab-template/README.md)), Lab 1/2 exercises (`lab/`), lecture slides/notes, and a ready-to-use **`kafka/kafka-exam/`** module.
 - **[`nodered/`](./nodered/)**: Node-RED (`v5.0.9`) + Mosquitto MQTT setup, lecture flow templates ([`nodered-lab-template/`](./nodered/nodered-lab-template/README.md)), lecture notes, PowerShell/IDE launch scripts, and a ready-to-use **`nodered/nodered-exam/`** workspace.
 - **[`spark/`](./spark/)**: Apache Spark (`4.3.0`, Scala `2.13`) installed in WSL2 (`/opt/spark`) with `start-spark.ps1`/`stop-spark.ps1`, lecture slides (`01_overview`, `02_batch`, `03_stream`), comprehensive lecture notes ([`Spark_Lecture_Notes.md`](./spark/notes/Spark_Lecture_Notes.md)), reusable Java templates ([`spark-lab-template/`](./spark/spark-lab-template/README.md)), PowerShell runner (`run-spark.ps1`), and a ready-to-use **`spark/spark-exam/`** module.
 - **[`mpi/`](./mpi/)**: **OpenMPI `4.1.6`** (`mpicc` / `mpirun`) configured in WSL2 Ubuntu with a PowerShell compile-and-run helper (`run-mpi.ps1`), Makefiles, lecture slides (`MPI_01_overview`, `MPI_02_point_to_point`, `MPI_03_collective`), comprehensive lecture notes ([`MPI_Lecture_Notes.md`](./mpi/notes/MPI_Lecture_Notes.md)), 10 reusable C templates ([`mpi-lab-template/`](./mpi/mpi-lab-template/README.md)), practice workspace (`mpi-practice/`), and a ready-to-use **`mpi/mpi-exam/`** workspace.
+- **[`contiki-ng/`](./contiki-ng/)**: **Contiki-NG** IoT workspace following Cheat Sheet v.0.7 (`nsds-contiki-ng` fork + submodules, VirtualBox 32-bit VM setup & shared-folder/SSH workflow), lecture slides (`6.0–6.7`), comprehensive lecture notes ([`ContikiNG_Lecture_Notes.md`](./contiki-ng/notes/ContikiNG_Lecture_Notes.md) & [`ContikiNG_Exam_Review.md`](./contiki-ng/notes/ContikiNG_Exam_Review.md)), 4 modular C templates ([`contiki-ng-lab-template/`](./contiki-ng/contiki-ng-lab-template/README.md)), past evaluation labs (`lab/eval-24/` and `contiki-ng-practice/{2022,2023,2024,2025}/`), and a ready-to-use **`contiki-ng/contiki-ng-exam/`** workspace.
 
 ---
 
@@ -69,6 +70,15 @@ nsds/
     ├── lab/                      # MPI lab materials
     ├── lectures/                 # MPI lecture slides (overview, point-to-point, collective)
     └── notes/                    # MPI lecture notes & exam cheatsheet
+└── contiki-ng/
+    ├── README.md                 # VirtualBox 32-bit VM setup, Shared Folder + SSH & Cheat Sheet v.0.7 guide
+    ├── nsds-contiki-ng/          # Private course fork (bitbucket.org/neslabpolimi/nsds-contiki-ng) + submodules (gitignored)
+    ├── contiki-ng-lab-template/  # 4 C templates (Protothreads/Events, Timers, RPL/UDP, MQTT)
+    ├── contiki-ng-practice/      # Dedicated workspace for Contiki-NG exercises & past exams (2022, 2023, 2024, 2025)
+    ├── contiki-ng-exam/          # Ready-to-use workspace for the Contiki-NG Evaluation Lab
+    ├── lab/                      # Past Evaluation Labs (eval-24)
+    ├── lectures/                 # Contiki-NG lecture slides (6.0–6.7)
+    └── notes/                    # Contiki-NG lecture notes & exam cheatsheet
 ```
 
 ---

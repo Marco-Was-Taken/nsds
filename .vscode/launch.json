@@ -2,6 +2,69 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Contiki-NG: Run in External WSL Window (native)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Build & Run in External WSL Window (native)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Contiki-NG: Debug Current File (WSL2 native)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Build Current File Only (WSL2 native)",
+            "program": "/tmp/contiki-current.native",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            }
+        },
+        {
+            "name": "Contiki-NG: Start VM (VirtualBox)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Start VM (VirtualBox)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
             "name": "MPI: Run Current File (WSL2 - 4 procs)",
             "type": "cppdbg",
             "request": "launch",

@@ -19,8 +19,10 @@
     "code-runner.saveFileBeforeRun": true,
     "code-runner.executorMap": {
         "java": "powershell -ExecutionPolicy Bypass -File \"$workspaceRoot\\spark\\run-spark.ps1\" -JavaFile \"$fullFileName\"",
-        "c": "powershell -ExecutionPolicy Bypass -File \"$workspaceRoot\\mpi\\run-mpi.ps1\" -CFile \"$fullFileName\" -NumProcs 4"
+        "c": "powershell -ExecutionPolicy Bypass -File \"$workspaceRoot\\.vscode\\run-c.ps1\" -CFile \"$fullFileName\""
     },
     "cmake.sourceDirectory": "C:/Users/marco/Documents/GitHub/nsds/mpi",
-    "cmake.configureOnOpen": false
+    "cmake.configureOnOpen": false,
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.errorSquiggles": "enabled"
 }

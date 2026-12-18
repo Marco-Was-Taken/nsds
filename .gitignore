@@ -50,3 +50,27 @@ mpi/**/*.exe
 mpi/cmake-build-*/
 cmake-build-*/
 
+# Contiki-NG private fork & submodules (cloned via Slide 8) and build/VM artifacts
+contiki-ng/nsds-contiki-ng/
+contiki-ng/**/build/
+contiki-ng/**/obj_*/
+contiki-ng/**/*.native
+contiki-ng/**/*.cooja
+contiki-ng/**/*.sky
+contiki-ng/**/*.z1
+contiki-ng/**/*.cc2538dk
+contiki-ng/**/*.cc26x0-cc13x0
+contiki-ng/**/*.o
+contiki-ng/**/*.a
+contiki-ng/**/*.d
+contiki-ng/**/*.elf
+contiki-ng/**/*.hex
+contiki-ng/**/*.ihex
+contiki-ng/**/*.bin
+contiki-ng/**/*.map
+contiki-ng/**/Makefile.target
+contiki-ng/**/Makefile.*.defines
+contiki-ng/**/*.ova
+contiki-ng/**/*.ova.zip
+
+

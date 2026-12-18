@@ -150,6 +150,223 @@
                 "reveal": "always",
                 "panel": "shared"
             }
+        },
+        {
+            "label": "Contiki-NG: Build & Run Current File (WSL2 native)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "run",
+                "-Runner",
+                "wsl",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native"
+            ],
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Build & Run in External WSL Window (native)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "run",
+                "-Runner",
+                "wsl",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native",
+                "-ExternalWindow"
+            ],
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Build Current File Only (WSL2 native)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "build",
+                "-Runner",
+                "wsl",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native"
+            ],
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Build Current Project in VM - native (SSH)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "build",
+                "-Runner",
+                "vm",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Build Current Project in VM - sky (SSH)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "build",
+                "-Runner",
+                "vm",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "sky"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Start VM (VirtualBox)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "vm-start"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Stop VM (ACPI Shutdown)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "vm-stop"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Open SSH Terminal in VM",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "ssh"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Contiki-NG: Launch COOJA in VM (SSH)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "cooja"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Contiki-NG: Clean Current Project (WSL2 native)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "clean",
+                "-Runner",
+                "wsl",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
         }
     ],
     "inputs": [

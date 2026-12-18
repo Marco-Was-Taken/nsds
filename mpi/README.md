@@ -51,7 +51,17 @@ mpi/
 │       └── 10_custom_datatypes_and_ops.c      # Extra Esami: MPI_Type_create_struct & MPI_Op_create
 ├── mpi-practice/                              # Workspace dedicato per esercitarsi su laboratori ed esami passati
 │   ├── README.md
-│   └── Makefile
+│   ├── Makefile
+│   ├── 2024/                                  # NSDS24 MPI Evaluation Lab (Temperature Simulation)
+│   │   ├── README.md
+│   │   ├── Makefile
+│   │   ├── MPI_eval.pdf
+│   │   └── temp_simulation_XX.c
+│   └── 2025/                                  # NSDS25 MPI Evaluation Lab (Local Minima)
+│       ├── README.md
+│       ├── Makefile
+│       ├── NSDS25_MPI_eval.pdf
+│       └── local_minima_XX.c
 └── mpi-exam/                                  # Workspace pulito pronto per l'Evaluation Lab MPI
     ├── README.md
     ├── Makefile
@@ -82,6 +92,9 @@ Dalla root del repository:
 .\mpi\run-mpi.ps1 -Template 08_filter_gatherv -NumProcs 4 -AppArgs @("5", "12")
 .\mpi\run-mpi.ps1 -Template 09_communicators_split -NumProcs 6
 .\mpi\run-mpi.ps1 -Template 10_custom_datatypes_and_ops -NumProcs 4
+
+# Eseguire un tema d'esame di pratica (es. 2025)
+.\mpi\run-mpi.ps1 -Practice 2025 -NumProcs 4
 
 # Eseguire qualsiasi file .c (es. modulo d'esame o pratica)
 .\mpi\run-mpi.ps1 -CFile .\mpi\mpi-exam\mpi_exam_starter.c -NumProcs 4

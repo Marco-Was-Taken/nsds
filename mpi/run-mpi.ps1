@@ -9,6 +9,9 @@ param(
     [string]$Lab1 = "",
 
     [Parameter(Mandatory = $false)]
+    [string]$Practice = "",
+
+    [Parameter(Mandatory = $false)]
     [int]$NumProcs = 4,
 
     [Parameter(Mandatory = $false)]
@@ -47,11 +50,61 @@ function Resolve-NamedSource([string]$Name, [string]$SrcDir, [string]$Label) {
     return $candidate
 }
 
-# Resolve target .c file from -Template, -Lab1, or -CFile
+function Resolve-PracticeSource([string]$Name, [string]$PracticeRoot) {
+    $normalized = $Name -replace '/', '\'
+    $candidateDir = Join-Path $PracticeRoot $normalized
+    if (Test-Path $candidateDir -PathType Container) {
+        $srcDir = Join-Path $candidateDir "src"
+        $searchDir = if (Test-Path $srcDir -PathType Container) { $srcDir } else { $candidateDir }
+        $cFiles = @(Get-ChildItem $searchDir -Filter "*.c" -ErrorAction SilentlyContinue | Sort-Object Name)
+        if ($cFiles.Count -eq 1) {
+            return $cFiles[0].FullName
+        } elseif ($cFiles.Count -gt 1) {
+            $names = ($cFiles | ForEach-Object { "$normalized\$($_.BaseName)" }) -join ", "
+            throw "Multiple C files in practice folder '$Name'. Specify one of: $names"
+        } else {
+            throw "No .c files found in practice folder: $searchDir"
+        }
+    }
+
+    if ($normalized.Contains('\')) {
+        $parts = $normalized -split '\\', 2
+        $subDir = Join-Path $PracticeRoot $parts[0]
+        if (Test-Path $subDir -PathType Container) {
+            $srcSub = Join-Path $subDir "src"
+            $searchDir = if (Test-Path $srcSub -PathType Container) { $srcSub } else { $subDir }
+            return Resolve-NamedSource -Name $parts[1] -SrcDir $searchDir -Label "practice '$($parts[0])'"
+        }
+    }
+
+    $exactName = if ($Name.EndsWith(".c")) { $Name } else { "$Name.c" }
+    $exactRoot = Join-Path $PracticeRoot $exactName
+    if (Test-Path $exactRoot -PathType Leaf) {
+        return $exactRoot
+    }
+
+    $rootFound = @(Get-ChildItem $PracticeRoot -Filter "*$Name*.c" -ErrorAction SilentlyContinue)
+    if ($rootFound.Count -eq 1) {
+        return $rootFound[0].FullName
+    }
+
+    $nestedFound = @(Get-ChildItem $PracticeRoot -Recurse -Depth 2 -Filter "*$Name*.c" -ErrorAction SilentlyContinue)
+    if ($nestedFound.Count -eq 1) {
+        return $nestedFound[0].FullName
+    } elseif ($nestedFound.Count -gt 1) {
+        $names = ($nestedFound | ForEach-Object { $_.FullName.Substring($PracticeRoot.Length).TrimStart('\') }) -join ", "
+        throw "Ambiguous practice target '$Name'. Matches: $names"
+    }
+    throw "Practice target '$Name' not found in $PracticeRoot"
+}
+
+# Resolve target .c file from -Template, -Lab1, -Practice, or -CFile
 if ($Template -and -not $CFile) {
     $CFile = Resolve-NamedSource -Name $Template -SrcDir (Join-Path $mpiDir "mpi-lab-template\src") -Label "template"
 } elseif ($Lab1 -and -not $CFile) {
     $CFile = Resolve-NamedSource -Name $Lab1 -SrcDir (Join-Path $mpiDir "lab\lab1\src") -Label "lab1 exercise"
+} elseif ($Practice -and -not $CFile) {
+    $CFile = Resolve-PracticeSource -Name $Practice -PracticeRoot (Join-Path $mpiDir "mpi-practice")
 }
 
 if (-not $CFile) {
@@ -59,6 +112,7 @@ if (-not $CFile) {
     Write-Host "  .\mpi\run-mpi.ps1 -CFile <path\to\file.c> [-NumProcs 4] [-AppArgs @('arg1','arg2')]"
     Write-Host "  .\mpi\run-mpi.ps1 -Template 01_hello_mpi [-NumProcs 4]"
     Write-Host "  .\mpi\run-mpi.ps1 -Lab1 monte_carlo [-NumProcs 4]"
+    Write-Host "  .\mpi\run-mpi.ps1 -Practice 2025 [-NumProcs 4]"
     Write-Host ""
     Write-Host "Available templates:" -ForegroundColor Cyan
     Get-ChildItem (Join-Path $mpiDir "mpi-lab-template\src") -Filter "*.c" | Sort-Object Name | ForEach-Object {
@@ -67,6 +121,17 @@ if (-not $CFile) {
     Write-Host "Available Lab 1 exercises:" -ForegroundColor Cyan
     Get-ChildItem (Join-Path $mpiDir "lab\lab1\src") -Filter "*.c" -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
         Write-Host "  - $($_.BaseName)"
+    }
+    Write-Host "Available practice exercises & past exams:" -ForegroundColor Cyan
+    $practiceRoot = Join-Path $mpiDir "mpi-practice"
+    Get-ChildItem $practiceRoot -Filter "*.c" -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
+        Write-Host "  - $($_.BaseName)"
+    }
+    Get-ChildItem $practiceRoot -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "bin" } | Sort-Object Name | ForEach-Object {
+        $dirName = $_.Name
+        Get-ChildItem $_.FullName -Recurse -Depth 1 -Filter "*.c" -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object {
+            Write-Host "  - $dirName\$($_.BaseName)"
+        }
     }
     exit 1
 }
