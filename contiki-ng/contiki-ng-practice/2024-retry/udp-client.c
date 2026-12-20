@@ -3,6 +3,7 @@
 #include "random.h"
 #include "net/netstack.h"
 #include "net/ipv6/simple-udp.h"
+#include "net/routing/rpl-lite/rpl.h"
 
 #include "sys/log.h"
 #define LOG_MODULE "App"
@@ -32,41 +33,43 @@ udp_rx_callback(struct simple_udp_connection *c,
          const uint8_t *data,
          uint16_t datalen)
 {
-  unsigned count = *(unsigned *)data;
-  LOG_INFO("Received response %u from ", count);
-  LOG_INFO_6ADDR(sender_addr);
-  LOG_INFO_("\n");
 }
 /*---------------------------------------------------------------------------*/
 PROCESS_THREAD(udp_client_process, ev, data)
 {
-  static struct etimer periodic_timer;
-  static unsigned count;
+  static struct etimer periodic_send_timer;
+
   uip_ipaddr_t dest_ipaddr;
+  uip_ipaddr_t *parent_ipaddr;
 
   PROCESS_BEGIN();
 
   /* Initialize UDP connection */
   simple_udp_register(&udp_conn, UDP_CLIENT_PORT, NULL,
                       UDP_SERVER_PORT, udp_rx_callback);
+ 
+  etimer_set(&periodic_send_timer, random_rand() % SEND_INTERVAL);
 
-  etimer_set(&periodic_timer, random_rand() % SEND_INTERVAL);
   while(1) {
-    PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&periodic_timer));
+    PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&periodic_send_timer));
 
     if(NETSTACK_ROUTING.node_is_reachable() && NETSTACK_ROUTING.get_root_ipaddr(&dest_ipaddr)) {
-      /* Send to DAG root */
-      LOG_INFO("Sending request %u to ", count);
+      LOG_INFO("Sending request to ");
       LOG_INFO_6ADDR(&dest_ipaddr);
       LOG_INFO_("\n");
-      simple_udp_sendto(&udp_conn, &count, sizeof(count), &dest_ipaddr);
-      count++;
+
+
+      parent_ipaddr = rpl_parent_get_ipaddr(curr_instance.dag.preferred_parent);
+
+      if(parent_ipaddr != NULL){
+        simple_udp_sendto(&udp_conn,parent_ipaddr, sizeof(*parent_ipaddr), &dest_ipaddr);
+      }
+      
     } else {
       LOG_INFO("Not reachable yet\n");
     }
-
-    /* Add some jitter */
-    etimer_set(&periodic_timer, SEND_INTERVAL
+    
+    etimer_set(&periodic_send_timer, SEND_INTERVAL
       - CLOCK_SECOND + (random_rand() % (2 * CLOCK_SECOND)));
   }
 
