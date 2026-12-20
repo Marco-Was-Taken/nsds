@@ -152,7 +152,54 @@
             }
         },
         {
-            "label": "Contiki-NG: Build & Run Current File (WSL2 native)",
+            "label": "Contiki-NG: Run COOJA (Current Folder)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "cooja-run",
+                "-CFile",
+                "${file}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Contiki-NG: New & Open COOJA Sim",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "cooja-new",
+                "-CFile",
+                "${file}",
+                "-Topo",
+                "${input:coojaTopo}",
+                "-Mote",
+                "${input:coojaMote}",
+                "-Clients",
+                "${input:coojaClients}",
+                "-Open"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Contiki-NG: Run Native (WSL2)",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -176,32 +223,7 @@
             }
         },
         {
-            "label": "Contiki-NG: Build & Run in External WSL Window (native)",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
-                "-Action",
-                "run",
-                "-Runner",
-                "wsl",
-                "-CFile",
-                "${file}",
-                "-Target",
-                "native",
-                "-ExternalWindow"
-            ],
-            "problemMatcher": "$gcc",
-            "presentation": {
-                "reveal": "silent",
-                "panel": "shared"
-            }
-        },
-        {
-            "label": "Contiki-NG: Build Current File Only (WSL2 native)",
+            "label": "Contiki-NG: Build Native Only (WSL2)",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -225,7 +247,7 @@
             }
         },
         {
-            "label": "Contiki-NG: Build Current Project in VM - native (SSH)",
+            "label": "Contiki-NG: MQTT Border Router (VM)",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -234,22 +256,16 @@
                 "-File",
                 "${workspaceFolder}/contiki-ng/run-contiki.ps1",
                 "-Action",
-                "build",
-                "-Runner",
-                "vm",
-                "-CFile",
-                "${file}",
-                "-Target",
-                "native"
+                "mqtt-connect"
             ],
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
-                "panel": "shared"
+                "panel": "dedicated"
             }
         },
         {
-            "label": "Contiki-NG: Build Current Project in VM - sky (SSH)",
+            "label": "Contiki-NG: MQTT Subscribe (VM)",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -258,58 +274,18 @@
                 "-File",
                 "${workspaceFolder}/contiki-ng/run-contiki.ps1",
                 "-Action",
-                "build",
-                "-Runner",
-                "vm",
-                "-CFile",
-                "${file}",
-                "-Target",
-                "sky"
+                "mqtt-sub",
+                "-Topic",
+                "#"
             ],
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
-                "panel": "shared"
+                "panel": "dedicated"
             }
         },
         {
-            "label": "Contiki-NG: Start VM (VirtualBox)",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
-                "-Action",
-                "vm-start"
-            ],
-            "problemMatcher": [],
-            "presentation": {
-                "reveal": "always",
-                "panel": "shared"
-            }
-        },
-        {
-            "label": "Contiki-NG: Stop VM (ACPI Shutdown)",
-            "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
-                "-Action",
-                "vm-stop"
-            ],
-            "problemMatcher": [],
-            "presentation": {
-                "reveal": "always",
-                "panel": "shared"
-            }
-        },
-        {
-            "label": "Contiki-NG: Open SSH Terminal in VM",
+            "label": "Contiki-NG: Open SSH Terminal (VM)",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -327,7 +303,7 @@
             }
         },
         {
-            "label": "Contiki-NG: Launch COOJA in VM (SSH)",
+            "label": "Contiki-NG: Pack Exam Zip",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -336,16 +312,20 @@
                 "-File",
                 "${workspaceFolder}/contiki-ng/run-contiki.ps1",
                 "-Action",
-                "cooja"
+                "exam-pack",
+                "-CFile",
+                "${file}",
+                "-Group",
+                "${input:contikiGroupNum}"
             ],
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
-                "panel": "dedicated"
+                "panel": "shared"
             }
         },
         {
-            "label": "Contiki-NG: Clean Current Project (WSL2 native)",
+            "label": "Contiki-NG: Stop VM",
             "type": "shell",
             "command": "powershell",
             "args": [
@@ -354,13 +334,7 @@
                 "-File",
                 "${workspaceFolder}/contiki-ng/run-contiki.ps1",
                 "-Action",
-                "clean",
-                "-Runner",
-                "wsl",
-                "-CFile",
-                "${file}",
-                "-Target",
-                "native"
+                "vm-stop"
             ],
             "problemMatcher": [],
             "presentation": {
@@ -380,6 +354,39 @@
             "id": "mpiAppArgs",
             "type": "promptString",
             "description": "Program arguments separated by spaces (optional, e.g. send 10)",
+            "default": ""
+        },
+        {
+            "id": "coojaTopo",
+            "type": "pickString",
+            "description": "Topologia simulazione COOJA",
+            "options": [
+                "star",
+                "tree",
+                "mqtt"
+            ],
+            "default": "star"
+        },
+        {
+            "id": "coojaMote",
+            "type": "pickString",
+            "description": "Tipo di mote",
+            "options": [
+                "cooja",
+                "sky"
+            ],
+            "default": "cooja"
+        },
+        {
+            "id": "coojaClients",
+            "type": "promptString",
+            "description": "Numero di nodi client",
+            "default": "2"
+        },
+        {
+            "id": "contikiGroupNum",
+            "type": "promptString",
+            "description": "Numero gruppo (es. 07) per contiking-groupXX.zip (vuoto = auto da README.md)",
             "default": ""
         }
     ]

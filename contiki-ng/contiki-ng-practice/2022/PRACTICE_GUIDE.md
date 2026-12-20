@@ -24,13 +24,11 @@
 
 ---
 
-## Nota sui File Originali dell'Archivio `eval-22`
+## Nota sugli Starter Template `2022`
 
-I file `.c` sono stati mantenuti identici all'archivio fornito (solo `Makefile` e `rpl-udp-cooja.csc` sono stati adattati ai percorsi del workspace). In [`udp-server.c`](./udp-server.c) è presente una bozza parziale/buggata su cui fare debug durante il ripasso:
-1. **Riga 151**: manca la chiamata `simple_udp_sendto(&udp_conn, &alert, sizeof(alert), &receivers[i]);` (causa errore `-Werror=unused-value` in compilazione).
-2. **Riga 77**: `static uint8_t found = 0;` — essendo `static` in una callback normale, non si resetta tra pacchetti successivi (dopo il primo match nessun nuovo client verrebbe aggiunto!). Va resa locale non-`static` + controllo `known_receivers < MAX_RECEIVERS`.
-3. **Righe 140–153**: `alert` non viene azzerato (`alert = 0;`) quando `udp_alert_process` termina il ciclo di invio, causando un loop infinito di `PROCESS_WAIT_EVENT_UNTIL(alert == 1)`.
-4. **Riga 163**: `for (i = 0; i < next_reading; i++)` usa `next_reading` (`0`) invece di `MAX_READINGS`, e il buffer viene mediato ignorando valori `0` (`if (readings[i] != 0)`).
+I file [`udp-client.c`](./udp-client.c) e [`udp-server.c`](./udp-server.c) sono stati impostati come template compilabili con `TODO` fedeli alla traccia ([`assignment.pdf`](./assignment.pdf), Slide 6 *"It's Xmas"*):
+1. **Già fornito nei template**: `get_temperature()` in `udp-client.c`, raccolta delle ultime `MAX_READINGS` letture e calcolo della media `average` in `udp-server.c`.
+2. **Da completare (`TODO`)**: invio periodico della temperatura e log dell'alert in `udp-client.c`; tracciamento dei client noti (`MAX_RECEIVERS`) e invio scaglionato degli alert in `udp-server.c` (`udp_alert_process` + `etimer`).
 
 ---
 

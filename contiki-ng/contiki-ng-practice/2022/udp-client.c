@@ -8,11 +8,8 @@
 #define LOG_MODULE "App"
 #define LOG_LEVEL LOG_LEVEL_INFO
 
-#define WITH_SERVER_REPLY  1
-#define UDP_CLIENT_PORT	8765
-#define UDP_SERVER_PORT	5678
-
-static struct simple_udp_connection udp_conn;
+#define UDP_CLIENT_PORT 8765
+#define UDP_SERVER_PORT 5678
 
 #define SEND_INTERVAL (60 * CLOCK_SECOND)
 #define FAKE_TEMPS 5
@@ -24,30 +21,40 @@ PROCESS(udp_client_process, "UDP client");
 AUTOSTART_PROCESSES(&udp_client_process);
 /*---------------------------------------------------------------------------*/
 static unsigned
-get_temperature()
+get_temperature(void)
 {
-  static unsigned fake_temps [FAKE_TEMPS] = {30, 25, 20, 15, 10};
+  static unsigned fake_temps[FAKE_TEMPS] = {30, 25, 20, 15, 10};
   return fake_temps[random_rand() % FAKE_TEMPS];
-  
 }
 /*---------------------------------------------------------------------------*/
 static void
 udp_rx_callback(struct simple_udp_connection *c,
-         const uip_ipaddr_t *sender_addr,
-         uint16_t sender_port,
-         const uip_ipaddr_t *receiver_addr,
-         uint16_t receiver_port,
-         const uint8_t *data,
-         uint16_t datalen)
+                const uip_ipaddr_t *sender_addr,
+                uint16_t sender_port,
+                const uip_ipaddr_t *receiver_addr,
+                uint16_t receiver_port,
+                const uint8_t *data,
+                uint16_t datalen)
 {
-  LOG_INFO("Received high temperature alert!");
-  LOG_INFO_("\n");
+  (void)c;
+  (void)sender_addr;
+  (void)sender_port;
+  (void)receiver_addr;
+  (void)receiver_port;
+  (void)data;
+  (void)datalen;
+
+  /*
+   * TODO (Eval 2022 - A Simple Sensing Application):
+   * Handle incoming "high temperature alert" messages from the server
+   * and log the alert cleanly.
+   */
+  LOG_INFO("Received message from server (%u bytes)\n", datalen);
 }
 /*---------------------------------------------------------------------------*/
 PROCESS_THREAD(udp_client_process, ev, data)
 {
   static struct etimer periodic_timer;
-  static unsigned temperature;
   uip_ipaddr_t dest_ipaddr;
 
   PROCESS_BEGIN();
@@ -60,20 +67,24 @@ PROCESS_THREAD(udp_client_process, ev, data)
   while(1) {
     PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&periodic_timer));
 
-    if(NETSTACK_ROUTING.node_is_reachable() && NETSTACK_ROUTING.get_root_ipaddr(&dest_ipaddr)) {
-      /* Send to DAG root */
-      temperature = get_temperature();
-      LOG_INFO("Sending sensor reading %u to ", temperature);
+    if(NETSTACK_ROUTING.node_is_reachable() &&
+       NETSTACK_ROUTING.get_root_ipaddr(&dest_ipaddr)) {
+      /*
+       * TODO (Eval 2022 - A Simple Sensing Application):
+       * Generate a fake temperature reading using get_temperature()
+       * and send it to dest_ipaddr via simple_udp_sendto().
+       */
+      (void)get_temperature;
+      LOG_INFO("Reachable, root is ");
       LOG_INFO_6ADDR(&dest_ipaddr);
       LOG_INFO_("\n");
-      simple_udp_sendto(&udp_conn, &temperature, sizeof(temperature), &dest_ipaddr);
     } else {
       LOG_INFO("Not reachable yet\n");
     }
 
-    /* Add some jitter */
+    /* Add some jitter (~1 minute period) */
     etimer_set(&periodic_timer, SEND_INTERVAL
-      - CLOCK_SECOND + (random_rand() % (2 * CLOCK_SECOND)));
+               - CLOCK_SECOND + (random_rand() % (2 * CLOCK_SECOND)));
   }
 
   PROCESS_END();

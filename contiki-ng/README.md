@@ -29,7 +29,7 @@ contiki-ng/
 │   ├── 02_timers/
 │   ├── 03_rpl_udp/
 │   └── 04_mqtt_client/
-├── contiki-ng-practice/                       # Temi d'esame passati (2022, 2023, 2024, 2025) + starter generico
+├── contiki-ng-practice/                       # Esercizi di lab (labs/ex1–4) + temi d'esame passati (2022–2025)
 ├── contiki-ng-exam/                           # Workspace pulito pronto per l'Evaluation Lab
 └── nsds-contiki-ng/                           # Fork privato del corso (bitbucket.org/neslabpolimi/nsds-contiki-ng) + submodules
 ```
@@ -75,7 +75,7 @@ I sorgenti del fork privato del corso sono già stati clonati con line-ending Li
 
 ### 1. Livello 1 — Test rapido `TARGET=native` in WSL2 (senza accendere la VM)
 Ideale per verificare sintassi (`-Werror`), Protothreads, eventi e timer (`etimer` / `ctimer` / `rtimer`) in pochi secondi:
-- **Da VS Code**: apri il file `.c` → `Ctrl+Shift+P → Tasks: Run Task` → **`Contiki-NG: Build & Run Current File (WSL2 native)`** (o `Build Current File Only` / `Clean Current Project`).
+- **Da VS Code / Antigravity**: apri il file `.c` → pannello **Run & Debug (`F5`)** → **`Contiki-NG: 3. Run Native (WSL2)`** (o `4. Debug Native (WSL2 gdb)`).
 - **Da PowerShell** (usando [`run-contiki.ps1`](./run-contiki.ps1)):
   ```powershell
   .\contiki-ng\run-contiki.ps1 -Action run -Runner wsl -CFile .\contiki-ng\contiki-ng-practice\practice_node.c
@@ -83,26 +83,19 @@ Ideale per verificare sintassi (`-Werror`), Protothreads, eventi e timer (`etime
   ```
 
 ### 2. Livello 2 — Simulazione Rete Wireless & RPL in COOJA (nella VM)
-Quando devi testare più nodi, multi-hop, wireless o routing RPL/UDP:
-1. **Avvia la VM e fai login (`user` / `user`)**:
-   ```powershell
-   .\contiki-ng\run-contiki.ps1 -Action vm-start
-   ```
-2. **Lancia COOJA nella finestra della VM** (o usa il task VS Code **`Contiki-NG: Launch COOJA in VM (SSH)`**):
-   ```powershell
-   .\contiki-ng\run-contiki.ps1 -Action cooja
-   # equivalente manuale dentro la VM: cd ~/contiki-ng/nsds-contiki-ng/tools/cooja && ant run
-   ```
-3. **Dentro COOJA**:
-   - *File → New simulation* (scegli modello radio, es. `UDGM: Distance Loss`, e `Random seed`).
-   - *Motes → Add motes → Create new mote type → Cooja mote* (veloce) oppure *Sky mote* (emulazione MSP430 time-accurate con MSPSim).
-   - Seleziona i `.c` dentro `~/contiki-ng/...` (es. `03_rpl_udp/udp_server_template.c` per il root e `udp_client_template.c` per i client) → **Compile** → **Create**.
-   - Disponi i nodi in *Network*, premi **Start** e osserva i log in *Mote output* (puoi trascinare o spegnere nodi a runtime per testare cambi di parent RPL).
-   - Salva sempre la simulazione con *File → Save simulation* (`.csc`) nella cartella del progetto.
-4. *(Check opzionale via SSH)*: cross-compila per Sky (MSP430) o `native` dentro la VM con:
-   ```powershell
-   .\contiki-ng\run-contiki.ps1 -Action build -Runner vm -CFile .\contiki-ng\contiki-ng-exam\exam_node.c -Target sky
-   ```
+Quando devi testare più nodi, multi-hop, wireless o routing RPL/UDP (vedi anche [`scripts/README.md`](./scripts/README.md)):
+1. **Apri un file della cartella** (es. `contiki-ng-practice/2023/udp-client.c` o `contiki-ng-exam/exam_node.c`).
+2. **Lancia direttamente COOJA** (se la VM è spenta la avvia automaticamente, compila in parallelo e lancia COOJA via Java diretto in ~2–3s):
+   - **Se hai già un `.csc`**: `F5` → **`Contiki-NG: 1. Run COOJA (Current Folder)`**
+   - **Se devi creare un `.csc` nuovo**: `F5` → **`Contiki-NG: 2. New & Open COOJA Sim`** (3 scelte rapide: topologia `star|tree|mqtt`, mote `cooja|sky`, numero client → genera e apre subito COOJA!)
+   - **Da PowerShell**:
+     ```powershell
+     .\contiki-ng\run-contiki.ps1 -Action cooja-run -ProjectDir contiki-ng\contiki-ng-practice\2023
+     .\contiki-ng\run-contiki.ps1 -Action cooja-new -ProjectDir contiki-ng\contiki-ng-exam -Topo tree -Clients 4 -Open
+     ```
+3. **Ciclo rapido dentro COOJA**:
+   - Modifica il `.c` su Windows → premi **`Ctrl + R`** dentro COOJA per ricompilare e ricaricare senza chiudere la finestra.
+   - Modifica nodi/posizioni/radio in COOJA → premi **`Ctrl + S`** (*File → Save simulation*) per salvare il `.csc` direttamente su Windows.
 
 ### 3. Livello 3 — Test End-to-End MQTT + RPL Border Router (COOJA + Mosquitto)
 Mosquitto gira automaticamente al boot nella VM su `localhost:1883` e IPv6 `fd00::1:1883`:

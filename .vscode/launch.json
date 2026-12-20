@@ -2,10 +2,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Contiki-NG: Run in External WSL Window (native)",
+            "name": "Contiki-NG: 1. Run COOJA (Current Folder)",
             "type": "cppdbg",
             "request": "launch",
-            "preLaunchTask": "Contiki-NG: Build & Run in External WSL Window (native)",
+            "preLaunchTask": "Contiki-NG: Run COOJA (Current Folder)",
             "program": "/bin/true",
             "args": [],
             "cwd": "/tmp",
@@ -23,10 +23,52 @@
             "internalConsoleOptions": "neverOpen"
         },
         {
-            "name": "Contiki-NG: Debug Current File (WSL2 native)",
+            "name": "Contiki-NG: 2. New & Open COOJA Sim",
             "type": "cppdbg",
             "request": "launch",
-            "preLaunchTask": "Contiki-NG: Build Current File Only (WSL2 native)",
+            "preLaunchTask": "Contiki-NG: New & Open COOJA Sim",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Contiki-NG: 3. Run Native (WSL2)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Run Native (WSL2)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Contiki-NG: 4. Debug Native (WSL2 gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Build Native Only (WSL2)",
             "program": "/tmp/contiki-current.native",
             "args": [],
             "stopAtEntry": false,
@@ -44,10 +86,31 @@
             }
         },
         {
-            "name": "Contiki-NG: Start VM (VirtualBox)",
+            "name": "Contiki-NG: 5. MQTT Border Router (VM)",
             "type": "cppdbg",
             "request": "launch",
-            "preLaunchTask": "Contiki-NG: Start VM (VirtualBox)",
+            "preLaunchTask": "Contiki-NG: MQTT Border Router (VM)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Contiki-NG: 6. Pack Exam Zip",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Pack Exam Zip",
             "program": "/bin/true",
             "args": [],
             "cwd": "/tmp",

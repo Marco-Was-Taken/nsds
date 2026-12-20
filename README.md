@@ -74,7 +74,7 @@ nsds/
     ├── README.md                 # VirtualBox 32-bit VM setup, Shared Folder + SSH & Cheat Sheet v.0.7 guide
     ├── nsds-contiki-ng/          # Private course fork (bitbucket.org/neslabpolimi/nsds-contiki-ng) + submodules (gitignored)
     ├── contiki-ng-lab-template/  # 4 C templates (Protothreads/Events, Timers, RPL/UDP, MQTT)
-    ├── contiki-ng-practice/      # Dedicated workspace for Contiki-NG exercises & past exams (2022, 2023, 2024, 2025)
+    ├── contiki-ng-practice/      # Dedicated workspace for Contiki-NG labs (Ex 1–4) & past exams (2022–2025)
     ├── contiki-ng-exam/          # Ready-to-use workspace for the Contiki-NG Evaluation Lab
     ├── lab/                      # Past Evaluation Labs (eval-24)
     ├── lectures/                 # Contiki-NG lecture slides (6.0–6.7)

@@ -35,68 +35,119 @@
 #include "sys/log.h"
 #include "random.h"
 
+#include <stdbool.h>
+#include <string.h>
+
 #define LOG_MODULE "App"
 #define LOG_LEVEL LOG_LEVEL_INFO
 
-#define UDP_CLIENT_PORT	8765
-#define UDP_SERVER_PORT	5678
-#define MAX_RECEIVERS 10
-#define MAX_READINGS 10
+#define UDP_CLIENT_PORT 8765
+#define UDP_SERVER_PORT 5678
+#define MAX_RECEIVERS   10
+#define MAX_READINGS    10
 
 #define ALERT_THRESHOLD 19
 
 static struct simple_udp_connection udp_conn;
 
 static unsigned readings[MAX_READINGS];
-static unsigned next_reading=0;
+static unsigned next_reading = 0;
+static uint8_t num_readings = 0;
+
+static uip_ipaddr_t receivers[MAX_RECEIVERS];
+static uint8_t num_receivers = 0;
 
 PROCESS(udp_server_process, "UDP server");
 AUTOSTART_PROCESSES(&udp_server_process);
 /*---------------------------------------------------------------------------*/
+static bool
+register_or_find_client(const uip_ipaddr_t *sender_addr)
+{
+  uint8_t i;
+
+  for(i = 0; i < num_receivers; i++) {
+    if(uip_ipaddr_cmp(&receivers[i], sender_addr)) {
+      return true;
+    }
+  }
+
+  if(num_receivers < MAX_RECEIVERS) {
+    uip_ipaddr_copy(&receivers[num_receivers], sender_addr);
+    num_receivers++;
+    LOG_INFO("Registered new client (%u/%u): ", num_receivers, MAX_RECEIVERS);
+    LOG_INFO_6ADDR(sender_addr);
+    LOG_INFO_("\n");
+    return true;
+  }
+
+  LOG_WARN("Max receivers (%u) reached, ignoring client ", MAX_RECEIVERS);
+  LOG_WARN_6ADDR(sender_addr);
+  LOG_WARN_("\n");
+  return false;
+}
+/*---------------------------------------------------------------------------*/
 static void
 udp_rx_callback(struct simple_udp_connection *c,
-         const uip_ipaddr_t *sender_addr,
-         uint16_t sender_port,
-         const uip_ipaddr_t *receiver_addr,
-         uint16_t receiver_port,
-         const uint8_t *data,
-         uint16_t datalen)
+                const uip_ipaddr_t *sender_addr,
+                uint16_t sender_port,
+                const uip_ipaddr_t *receiver_addr,
+                uint16_t receiver_port,
+                const uint8_t *data,
+                uint16_t datalen)
 {
-  unsigned reading = // ...
+  unsigned reading;
+  float average;
+  unsigned sum = 0;
+  uint8_t i;
 
+  (void)c;
+  (void)sender_port;
+  (void)receiver_addr;
+  (void)receiver_port;
+
+  if(datalen != sizeof(reading)) {
+    LOG_WARN("Unexpected payload size (%u bytes) from ", datalen);
+    LOG_WARN_6ADDR(sender_addr);
+    LOG_WARN_("\n");
+    return;
+  }
+
+  if(!register_or_find_client(sender_addr)) {
+    return;
+  }
+
+  memcpy(&reading, data, sizeof(reading));
+  LOG_INFO("Received temperature reading %u from ", reading);
+  LOG_INFO_6ADDR(sender_addr);
+  LOG_INFO_("\n");
 
   /* Add reading */
   readings[next_reading++] = reading;
-  if (next_reading == MAX_READINGS) {
+  if(next_reading == MAX_READINGS) {
     next_reading = 0;
+  }
+  if(num_readings < MAX_READINGS) {
+    num_readings++;
   }
 
   /* Compute average */
-  float average;
-  unsigned sum = 0;
-  unsigned no = 0;  
-  for (i=0; i<MAX_READINGS; i++) {
-    if (readings[i]!=0){
-      sum = sum+readings[i];
-      no++;
-    }
+  for(i = 0; i < num_readings; i++) {
+    sum += readings[i];
   }
-  average = ((float)sum)/no;
-  LOG_INFO("Current average is %f \n",average);
-
-  /// ...
-  
+  average = ((float)sum) / num_readings;
+  LOG_INFO("Current average is %.2f (from %u readings)\n", average, num_readings);
 }
 /*---------------------------------------------------------------------------*/
 PROCESS_THREAD(udp_server_process, ev, data)
 {
+  uint8_t i;
+
   PROCESS_BEGIN();
 
-  static uint8_t i=0;
   /* Initialize temperature buffer */
-  for (i=0; i<next_reading; i++) {
+  for(i = 0; i < MAX_READINGS; i++) {
     readings[i] = 0;
-  }  
+  }
 
   /* Initialize DAG root */
   NETSTACK_ROUTING.root_start();
@@ -104,7 +155,9 @@ PROCESS_THREAD(udp_server_process, ev, data)
   /* Initialize UDP connection */
   simple_udp_register(&udp_conn, UDP_SERVER_PORT, NULL,
                       UDP_CLIENT_PORT, udp_rx_callback);
-  
+
+  LOG_INFO("UDP server started as DAG root\n");
+
   PROCESS_END();
 }
 /*---------------------------------------------------------------------------*/

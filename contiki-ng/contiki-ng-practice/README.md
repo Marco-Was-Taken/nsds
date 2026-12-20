@@ -1,8 +1,19 @@
 # Contiki-NG Practice Workspace (`contiki-ng-practice`)
 
-Workspace dedicato agli esercizi pratici e alla simulazione dei **temi d'esame degli anni passati** di **Contiki-NG** (organizzati in cartelle separate per anno, come `spark-practice/` e `mpi-practice/`).
+Workspace dedicato agli esercizi di laboratorio (`labs/`) e alla simulazione dei **temi d'esame degli anni passati** (`2022–2025`) di **Contiki-NG** (organizzati in cartelle separate, come `spark-practice/` e `mpi-practice/`).
 
 > **Guida al Ripasso d'Esame**: consulta [`../notes/ContikiNG_Exam_Review.md`](../notes/ContikiNG_Exam_Review.md) e [`../notes/ContikiNG_Lecture_Notes.md`](../notes/ContikiNG_Lecture_Notes.md).
+
+---
+
+## 🧪 Esercizi di Laboratorio (`labs/`)
+
+Template base per rifare i 4 esercizi delle slide *Contiki-NG Lab Exercises (1/2)* e *(2/2)*:
+- **[`labs/README.md`](./labs/README.md)** — Indice & comandi rapidi
+  - [`ex1_producer_consumer/`](./labs/ex1_producer_consumer/producer_consumer.c) — Exercise 1 (`native`)
+  - [`ex2_timers_sync/`](./labs/ex2_timers_sync/timers_sync.c) — Exercise 2 (`timers-sky.csc`)
+  - [`ex3_udp_ping_pong/`](./labs/ex3_udp_ping_pong/udp-client.c) — Exercise 3 (`rpl-udp-loss-cooja.csc`)
+  - [`ex4_mqtt_random_topic/`](./labs/ex4_mqtt_random_topic/mqtt_random.c) — Exercise 4 (`mqtt-border-cooja.csc`)
 
 ---
 

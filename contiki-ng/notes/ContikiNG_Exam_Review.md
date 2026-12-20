@@ -1,6 +1,6 @@
 # Contiki-NG — Guida al Ripasso d'Esame (NSDS)
 
-Guida operativa per il ripasso dell'Evaluation Lab di **Contiki-NG** basata sulle slide ufficiali (`6.0–6.7`) e sulle tracce degli anni passati (**2022, 2023, 2024, 2025**).
+Guida operativa per il ripasso dell'Evaluation Lab di **Contiki-NG** basata sulle slide ufficiali (`6.0–6.7`), sugli esercizi di laboratorio ([`labs/`](../contiki-ng-practice/labs/README.md)) e sulle tracce degli anni passati (**2022, 2023, 2024, 2025**).
 
 ---
 
