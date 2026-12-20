@@ -223,6 +223,31 @@
             }
         },
         {
+            "label": "Contiki-NG: Run Native (WSL2 sudo)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "run",
+                "-Runner",
+                "wsl",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native",
+                "-Sudo"
+            ],
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
             "label": "Contiki-NG: Build Native Only (WSL2)",
             "type": "shell",
             "command": "powershell",
@@ -241,6 +266,30 @@
                 "native"
             ],
             "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Contiki-NG: Clean Native (WSL2)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/contiki-ng/run-contiki.ps1",
+                "-Action",
+                "clean",
+                "-Runner",
+                "wsl",
+                "-CFile",
+                "${file}",
+                "-Target",
+                "native"
+            ],
+            "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"

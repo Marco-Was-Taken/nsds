@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory = $false, Position = 0)]
     [ValidateSet(
         "cooja-run", "cooja-new", "cooja",
-        "run", "build", "clean",
+        "native", "run", "build", "clean",
         "mqtt-connect", "mqtt-sub", "mqtt-status",
         "exam-pack",
         "ssh", "vm-start", "vm-stop", "vm-status"
@@ -97,7 +97,8 @@ param(
     [Parameter(Mandatory = $false)]
     [string]$SshUser = "user",
 
-    [switch]$ExternalWindow
+    [switch]$ExternalWindow,
+    [switch]$Sudo
 )
 
 $ErrorActionPreference = "Stop"
@@ -485,11 +486,22 @@ switch ($Action) {
 }
 
 # ------------------------------------------------------------------------------
-# 3. Azioni native / cross-compile (build / run / clean)
+# 3. Azioni native / cross-compile (native / build / run / clean)
 # ------------------------------------------------------------------------------
+if ($Action -eq "native") {
+    $Action = "run"
+    $Runner = "wsl"
+    $Target = "native"
+}
+
 $ctx = Resolve-ProjectContext -RequireMakefile -RequireContikiRoot:($Runner -eq "vm")
 $projDir = $ctx.Dir
 $binBase = $ctx.BinaryBase
+
+$makeGoal = ""
+if ($binBase -and $Target -eq "native") {
+    $makeGoal = "$binBase.native"
+}
 
 if ($Runner -eq "wsl") {
     $wslDir = Convert-ToWslPath $projDir
@@ -501,9 +513,11 @@ if ($Runner -eq "wsl") {
         exit $LASTEXITCODE
     }
 
-    Write-Host "[WSL2 Build] make -C $wslDir TARGET=$Target" -ForegroundColor Cyan
+    $goalSuffix = if ($makeGoal) { " $makeGoal" } else { "" }
+    Write-Host "[WSL2 Build] make -C $wslDir TARGET=$Target$goalSuffix" -ForegroundColor Cyan
     if ($DryRun) { exit 0 }
-    & wsl bash -c "make -C $(Escape-BashArg $wslDir) -j`$(nproc) TARGET=$(Escape-BashArg $Target)"
+    $goalArg = if ($makeGoal) { " $(Escape-BashArg $makeGoal)" } else { "" }
+    & wsl bash -c "make -C $(Escape-BashArg $wslDir) -j`$(nproc) TARGET=$(Escape-BashArg $Target)$goalArg"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     if ($Target -eq "native") {
@@ -525,16 +539,18 @@ if ($Runner -eq "wsl") {
     }
 
     if ($Action -eq "run" -and $Target -eq "native") {
+        $runPrefix = if ($Sudo) { "sudo " } else { "" }
+        $runLabel  = if ($Sudo) { "[WSL2 Run (sudo)]" } else { "[WSL2 Run]" }
         if ($ExternalWindow) {
-            Write-Host "[WSL2 Run]   Avvio finestra WSL esterna per ./$binPath" -ForegroundColor Green
-            $script = "cd $(Escape-BashArg $wslDir) && echo '[Contiki-NG WSL2] ./$binPath (Ctrl+C per terminare)' && echo '------------------------------------------------------------' && trap 'true' INT; ./$(Escape-BashArg $binPath); echo ''; read -rp 'Premi Invio per chiudere...'"
+            Write-Host "$runLabel   Avvio finestra WSL esterna per ${runPrefix}./$binPath" -ForegroundColor Green
+            $script = "cd $(Escape-BashArg $wslDir) && echo '[Contiki-NG WSL2] ${runPrefix}./$binPath (Ctrl+C per terminare)' && echo '------------------------------------------------------------' && trap 'true' INT; ${runPrefix}./$(Escape-BashArg $binPath); echo ''; read -rp 'Premi Invio per chiudere...'"
             $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($script))
             Start-Process -FilePath "wsl.exe" -ArgumentList @("bash", "-c", "`"eval `$(echo $b64 | base64 -d)`"")
             exit 0
         }
-        Write-Host "[WSL2 Run]   ./$binPath (Ctrl+C per terminare)" -ForegroundColor Green
+        Write-Host "$runLabel   ${runPrefix}./$binPath (Ctrl+C per terminare)" -ForegroundColor Green
         Write-Host ("-" * 60) -ForegroundColor DarkGray
-        & wsl bash -c "cd $(Escape-BashArg $wslDir) && ./$(Escape-BashArg $binPath)"
+        & wsl bash -c "cd $(Escape-BashArg $wslDir) && ${runPrefix}./$(Escape-BashArg $binPath)"
         exit $LASTEXITCODE
     }
 } else {

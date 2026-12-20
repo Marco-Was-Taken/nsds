@@ -36,25 +36,12 @@ udp_rx_callback(struct simple_udp_connection *c,
                 const uint8_t *data,
                 uint16_t datalen)
 {
-  (void)c;
-  (void)sender_addr;
-  (void)sender_port;
-  (void)receiver_addr;
-  (void)receiver_port;
-  (void)data;
-  (void)datalen;
-
-  /*
-   * TODO (Eval 2022 - A Simple Sensing Application):
-   * Handle incoming "high temperature alert" messages from the server
-   * and log the alert cleanly.
-   */
-  LOG_INFO("Received message from server (%u bytes)\n", datalen);
 }
 /*---------------------------------------------------------------------------*/
 PROCESS_THREAD(udp_client_process, ev, data)
 {
   static struct etimer periodic_timer;
+  static unsigned temperature;
   uip_ipaddr_t dest_ipaddr;
 
   PROCESS_BEGIN();
@@ -69,20 +56,17 @@ PROCESS_THREAD(udp_client_process, ev, data)
 
     if(NETSTACK_ROUTING.node_is_reachable() &&
        NETSTACK_ROUTING.get_root_ipaddr(&dest_ipaddr)) {
-      /*
-       * TODO (Eval 2022 - A Simple Sensing Application):
-       * Generate a fake temperature reading using get_temperature()
-       * and send it to dest_ipaddr via simple_udp_sendto().
-       */
-      (void)get_temperature;
-      LOG_INFO("Reachable, root is ");
+      /* Send to DAG root */
+      temperature = get_temperature();
+      LOG_INFO("Sending sensor reading %u to ", temperature);
       LOG_INFO_6ADDR(&dest_ipaddr);
       LOG_INFO_("\n");
+      simple_udp_sendto(&udp_conn, &temperature, sizeof(temperature), &dest_ipaddr);
     } else {
       LOG_INFO("Not reachable yet\n");
     }
 
-    /* Add some jitter (~1 minute period) */
+    /* Add some jitter */
     etimer_set(&periodic_timer, SEND_INTERVAL
                - CLOCK_SECOND + (random_rand() % (2 * CLOCK_SECOND)));
   }

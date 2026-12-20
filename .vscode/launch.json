@@ -65,6 +65,27 @@
             "internalConsoleOptions": "neverOpen"
         },
         {
+            "name": "Contiki-NG: 3b. Run Native (WSL2 sudo)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "Contiki-NG: Run Native (WSL2 sudo)",
+            "program": "/bin/true",
+            "args": [],
+            "cwd": "/tmp",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "pipeTransport": {
+                "debuggerPath": "/usr/bin/gdb",
+                "pipeProgram": "C:\\Windows\\System32\\wsl.exe",
+                "pipeArgs": [
+                    "--"
+                ],
+                "pipeCwd": "${workspaceFolder}",
+                "quoteArgs": false
+            },
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
             "name": "Contiki-NG: 4. Debug Native (WSL2 gdb)",
             "type": "cppdbg",
             "request": "launch",

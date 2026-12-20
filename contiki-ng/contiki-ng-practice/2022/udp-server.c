@@ -1,10 +1,37 @@
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ * 3. Neither the name of the Institute nor the names of its contributors
+ *    may be used to endorse or promote products derived from this software
+ *    without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE INSTITUTE AND CONTRIBUTORS ``AS IS'' AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED.  IN NO EVENT SHALL THE INSTITUTE OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ * SUCH DAMAGE.
+ *
+ * This file is part of the Contiki operating system.
+ *
+ */
+
 #include "contiki.h"
 #include "net/routing/routing.h"
 #include "net/netstack.h"
 #include "net/ipv6/simple-udp.h"
 #include "random.h"
-
-#include <string.h>
 
 #include "sys/log.h"
 #define LOG_MODULE "App"
@@ -21,18 +48,6 @@ static struct simple_udp_connection udp_conn;
 
 static unsigned readings[MAX_READINGS];
 static unsigned next_reading = 0;
-static uint8_t num_readings = 0;
-
-/*
- * TODO (Eval 2022 - A Simple Sensing Application):
- * 1) Store known clients up to MAX_RECEIVERS:
- *    - static uip_ipaddr_t receivers[MAX_RECEIVERS];
- *    - static uint8_t known_receivers = 0;
- * 2) Handle outgoing high-temperature alerts without back-to-back calls to
- *    simple_udp_sendto() (outgoing queue has size 1):
- *    - e.g. add an alert process woken up when average > ALERT_THRESHOLD,
- *      staggering transmissions to each known receiver with an etimer.
- */
 
 /*---------------------------------------------------------------------------*/
 PROCESS(udp_server_process, "UDP server");
@@ -47,47 +62,31 @@ udp_rx_callback(struct simple_udp_connection *c,
                 const uint8_t *data,
                 uint16_t datalen)
 {
-  unsigned reading;
-  unsigned sum = 0;
-  float average;
+  unsigned reading = *(unsigned *)data;
   uint8_t i;
+  float average;
+  unsigned sum = 0;
+  unsigned no = 0;
 
-  (void)c;
-  (void)sender_port;
-  (void)receiver_addr;
-  (void)receiver_port;
-
-  if(datalen != sizeof(reading)) {
-    LOG_WARN("Unexpected reading size: %u\n", datalen);
-    return;
-  }
-
-  memcpy(&reading, data, sizeof(reading));
   LOG_INFO("Received reading %u from ", reading);
   LOG_INFO_6ADDR(sender_addr);
   LOG_INFO_("\n");
 
-  /* Collect the last MAX_READINGS temperature readings */
-  readings[next_reading] = reading;
-  next_reading = (next_reading + 1) % MAX_READINGS;
-  if(num_readings < MAX_READINGS) {
-    num_readings++;
+  /* Add reading */
+  readings[next_reading++] = reading;
+  if(next_reading == MAX_READINGS) {
+    next_reading = 0;
   }
 
-  /* Compute average of received readings */
-  for(i = 0; i < num_readings; i++) {
-    sum += readings[i];
+  /* Compute average */
+  for(i = 0; i < MAX_READINGS; i++) {
+    if(readings[i] != 0) {
+      sum = sum + readings[i];
+      no++;
+    }
   }
-  average = (float)sum / num_readings;
+  average = ((float)sum) / no;
   LOG_INFO("Current average is %f\n", average);
-
-  /*
-   * TODO (Eval 2022 - A Simple Sensing Application):
-   * 1) Register sender_addr in receivers[] if not already known (use
-   *    uip_ipaddr_cmp() and uip_ipaddr_copy(), up to MAX_RECEIVERS).
-   * 2) If average > ALERT_THRESHOLD, notify all known clients of a
-   *    "high temperature alert" (staggered, not back-to-back!).
-   */
 }
 /*---------------------------------------------------------------------------*/
 PROCESS_THREAD(udp_server_process, ev, data)

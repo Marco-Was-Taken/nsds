@@ -22,8 +22,7 @@ static struct simple_udp_connection udp_conn;
 PROCESS(udp_client_process, "UDP client");
 AUTOSTART_PROCESSES(&udp_client_process);
 /*---------------------------------------------------------------------------*/
-static unsigned
-get_temperature(void)
+static unsigned get_temperature(void)
 {
   static unsigned fake_temps[FAKE_TEMPS] = {30, 25, 20, 15, 10};
   return fake_temps[random_rand() % FAKE_TEMPS];

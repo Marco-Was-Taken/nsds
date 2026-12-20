@@ -38,6 +38,11 @@ Tutte le azioni passano da [`run-contiki.ps1`](../run-contiki.ps1) e sono numera
 ### Comandi rapidi da PowerShell (Windows)
 
 ```powershell
+# Compila ed esegui localmente in native (WSL2, senza accendere la VM)
+.\contiki-ng\run-native.ps1 contiki-ng\contiki-ng-practice\2024\udp-server.c
+.\contiki-ng\run-native.ps1 contiki-ng\contiki-ng-practice\2024\udp-server.c -BuildOnly
+.\contiki-ng\run-native.ps1 contiki-ng\contiki-ng-practice\2024\udp-server.c -Clean
+
 # Apri la simulazione di una cartella (avvia VM se spenta)
 .\contiki-ng\run-contiki.ps1 -Action cooja-run -ProjectDir contiki-ng\contiki-ng-practice\2023
 
