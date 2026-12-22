@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.polimi.nsds.kafka</groupId>
+    <artifactId>kafka</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>02-kafka</name>
+
+    <modules>
+        <module>templates</module>
+        <module>labs/lab1</module>
+        <module>labs/lab2</module>
+        <module>evaluations/eval-2023</module>
+        <module>evaluations/eval-2024</module>
+        <module>evaluations/eval-2026</module>
+    </modules>
+</project>

@@ -10,10 +10,11 @@
     <packaging>pom</packaging>
 
     <name>nsds</name>
+    <description>Networked Software for Distributed Systems (NSDS) - Course Archive (Politecnico di Milano)</description>
 
     <modules>
-        <module>akka</module>
-        <module>kafka</module>
-        <module>spark</module>
+        <module>01-akka</module>
+        <module>02-kafka</module>
+        <module>04-spark</module>
     </modules>
 </project>

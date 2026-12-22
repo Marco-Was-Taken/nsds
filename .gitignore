@@ -2,75 +2,64 @@
 target/
 **/target/
 
-# IntelliJ IDEA
+# IDE & OS files
 .idea/
+.vscode/
 *.iml
 *.iws
 *.ipr
 out/
-
-# OS generated files
 .DS_Store
 Thumbs.db
 
-# Node.js / Node-RED runtime files
+# Node.js / Node-RED runtime files & secrets
 node_modules/
 **/node_modules/
-nodered/**/.config*.json
-nodered/**/.config*.json.backup
-nodered/**/flows*.json.backup
-nodered/**/.flows*.json.backup
-nodered/**/*flows_cred.json
-nodered/**/.flows_cred.json.backup
-nodered/**/context/
-nodered/**/data/
-nodered/**/dist-plugins/
-nodered/**/*.sqlite
-nodered/**/package-lock.json
-nodered/**/counter.txt
-nodered/**/log.txt
+**/.config*.json
+**/.config*.json.backup
+**/flows*.json.backup
+**/.flows*.json.backup
+**/*flows_cred.json
+**/.flows_cred.json.backup
+**/context/
+**/*.sqlite
+**/package-lock.json
 counter.txt
 log.txt
 
-# Apache Spark runtime files
-spark/**/checkpoint/
-spark/**/spark-warehouse/
+# Apache Spark runtime artifacts
+**/checkpoint/
+**/spark-warehouse/
 spark-warehouse/
 metastore_db/
 derby.log
 
-# Local WSL2 OpenMPI header cache for VS Code IntelliSense
-.vscode/openmpi-include/
-
-# MPI compiled binaries & object files
-mpi/**/bin/
-mpi/**/*.o
-mpi/**/*.out
-mpi/**/*.exe
-mpi/cmake-build-*/
+# C / MPI / Contiki-NG build artifacts
+**/bin/
+**/build/
+**/obj_*/
+**/*.o
+**/*.out
+**/*.exe
+**/*.a
+**/*.d
+**/*.elf
+**/*.hex
+**/*.ihex
+**/*.map
+**/*.native
+**/*.cooja
+**/*.sky
+**/*.z1
+**/*.cc2538dk
+**/*.cc26x0-cc13x0
+**/Makefile.target
+**/Makefile.*.defines
 cmake-build-*/
+**/*.ova
+**/*.ova.zip
 
-# Contiki-NG private fork & submodules (cloned via Slide 8) and build/VM artifacts
+# Local course forks (kept out of archive)
+nsds-contiki-ng/
 contiki-ng/nsds-contiki-ng/
-contiki-ng/**/build/
-contiki-ng/**/obj_*/
-contiki-ng/**/*.native
-contiki-ng/**/*.cooja
-contiki-ng/**/*.sky
-contiki-ng/**/*.z1
-contiki-ng/**/*.cc2538dk
-contiki-ng/**/*.cc26x0-cc13x0
-contiki-ng/**/*.o
-contiki-ng/**/*.a
-contiki-ng/**/*.d
-contiki-ng/**/*.elf
-contiki-ng/**/*.hex
-contiki-ng/**/*.ihex
-contiki-ng/**/*.bin
-contiki-ng/**/*.map
-contiki-ng/**/Makefile.target
-contiki-ng/**/Makefile.*.defines
-contiki-ng/**/*.ova
-contiki-ng/**/*.ova.zip
-
-
+06-contiki-ng/nsds-contiki-ng/
